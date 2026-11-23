@@ -175,6 +175,7 @@ Skills I use daily for code work.
 - **[council](./skills/engineering/council/SKILL.md)** — Three flagship models from three providers review the work, iterating until they agree — without letting scope creep.
 - **[research-council](./skills/engineering/research-council/SKILL.md)** — Three models independently research a topic via web search; the coordinator synthesises one cited Markdown file into `docs/`.
 - **[changeset-add](./skills/engineering/changeset-add/SKILL.md)** — Write one pending Changeset for release-worthy behaviour in this thread (or a named git range). Default bump is patch; name minor or major to override. Leaves the file uncommitted and does not touch CHANGELOG.md.
+- **[delete-comment](./skills/engineering/delete-comment/SKILL.md)** — Classify every code comment: delete tautologies and stale notes, file an issue for each excuse, move decision records into ADRs, then keep new comments out with a ratchet and estimate the lines that go.
 
 **Model-invoked**
 

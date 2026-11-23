@@ -64,6 +64,7 @@ A starting situation that generates work, then merges onto the main flow.
 Not feature work — upkeep.
 
 - **`/improve-codebase-architecture`** — run whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**; picking one _generates an idea_ you can take into the main flow at `/grill-with-docs`. It's the survey that finds the candidates; **`/codebase-design`** (below) is the bench you design the chosen one on.
+- **`/delete-comment`** — classify every code comment. A tautology or a stale note is deleted. An excuse is deleted and an issue is filed for the hack it was covering; the hack itself stays for that issue. A decision record moves into an ADR. A ratchet then lets this change leave comments behind without letting a new one in, and the run estimates the lines that go when the baseline hits zero. Reach for it when comments are restating the code or hiding hacks. It does not look for shallow modules — that is `/improve-codebase-architecture`.
 
 ## Vocabulary underneath
 

@@ -34,6 +34,7 @@ nav:
           - council: council.md
           - research-council: research-council.md
           - changeset-add: changeset-add.md
+          - delete-comment: delete-comment.md
       - Model-invoked:
           - m5kdev-setup-documentation: m5kdev-setup-documentation.md
           - prototype: prototype.md
