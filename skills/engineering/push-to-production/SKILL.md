@@ -58,7 +58,7 @@ The release pull request is from `main` to `production`. Nothing else targets `p
 
    No run: read that workflow's `paths` filter. The merge touched none of them: report **No deploy** and stop. The paths match, or there is no filter, and the run never appeared: show `gh run list --branch production --limit 5` and stop.
 
-   `gh run watch <id> --exit-status`. Needs network. Deploys take minutes. Done when the conclusion is `success`. `failure` or `cancelled`: `gh run view <id> --log-failed`, then stop. Do not health-check a failed deploy. Do not rerun, roll back, or deploy with `fly deploy` or `pnpm app:deploy`.
+   `gh run watch <id> --exit-status`. Needs network. Deploys take minutes. Done when the conclusion is `success`. `failure` or `cancelled`: `gh run view <id> --log-failed`, then stop. Do not health-check a failed deploy. Do not rerun, roll back, or deploy with `fly deploy` or `pnpm app:deploy:production`.
 
 9. **Health check.** Use `fly` against the config from step 1 (`-c` that file, or `-a` from its `app` field). Unfamiliar flag → `fly <cmd> --help`, never invent one. Run:
 

@@ -1,5 +1,5 @@
 interface:
   display_name: "App Deploy"
-  short_description: "Pull main, deploy to Fly.io, and verify it is healthy"
+  short_description: "Deploy development, or production when named, and verify Fly is healthy"
 policy:
   allow_implicit_invocation: false

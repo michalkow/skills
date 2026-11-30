@@ -9,7 +9,7 @@ You invoke this by typing `/push-to-production` — the [agent](https://michalko
 | Your situation | Reach for |
 | --- | --- |
 | `main` should become what Production is running, and CI deploys that branch | `/push-to-production` |
-| You want to run `pnpm app:deploy` yourself from `main` | [app-deploy](https://michalkow.github.io/skills/app-deploy) |
+| You want to deploy Development yourself, or a named environment such as Production | [app-deploy](https://michalkow.github.io/skills/app-deploy) |
 | Pending changesets should be written, not versioned | [changeset-add](https://michalkow.github.io/skills/changeset-add) |
 | `fly` is not installed, you are not logged in, or the app has never been created | [wizard](https://michalkow.github.io/skills/wizard), or do that setup yourself |
 | The Action failed, or Fly came back unhealthy, and you want to know why | [diagnosing-bugs](https://michalkow.github.io/skills/diagnosing-bugs) |
@@ -22,7 +22,7 @@ You invoke this by typing `/push-to-production` — the [agent](https://michalko
 
 `changeset version` consumes the pending changesets and writes the version bump. That commit lands on `main` first — a push when this worktree is already `main`, otherwise a pull request into `main` that is merged. The release pull request comes after, and its head is `main`. A feature branch never targets `production`.
 
-A **promotion** is that second pull request: `main` → `production`, merged with a merge commit. The promotion check only confirms the source branch. The deploy workflow runs on the push to `production`. The skill watches that run — not the Development deploy a push to `main` may also start — and stops when the run fails. It does not deploy with `fly deploy` or `pnpm app:deploy`.
+A **promotion** is that second pull request: `main` → `production`, merged with a merge commit. The promotion check only confirms the source branch. The deploy workflow runs on the push to `production`. The skill watches that run — not the Development deploy a push to `main` may also start — and stops when the run fails. It does not deploy with `fly deploy` or `pnpm app:deploy:production`.
 
 `production` already containing `main`, after the version has landed, is not a new release. The skill health-checks what is already running, or finishes watching a deploy that is still in progress.
 
@@ -60,4 +60,4 @@ No. The Action can succeed while a machine is still `starting`, a check is `crit
 
 `push-to-production` is a reach-for-it-anytime standalone. It sits after the code and its pending changesets are on the branch, not inside the build chain.
 
-Its neighbours are [changeset-add](https://michalkow.github.io/skills/changeset-add), which writes a pending changeset and stops before `changeset version`; [app-deploy](https://michalkow.github.io/skills/app-deploy), which runs `pnpm app:deploy` from `main` instead of the promotion; [wizard](https://michalkow.github.io/skills/wizard), which is how `fly` or `gh` gets set up when a precondition is missing; and [diagnosing-bugs](https://michalkow.github.io/skills/diagnosing-bugs), which is the next move when the Action fails or the check comes back unhealthy. [ask-michal](https://michalkow.github.io/skills/ask-michal) routes you over the whole set.
+Its neighbours are [changeset-add](https://michalkow.github.io/skills/changeset-add), which writes a pending changeset and stops before `changeset version`; [app-deploy](https://michalkow.github.io/skills/app-deploy), which deploys one environment directly (development unless you name `production`) instead of the promotion; [wizard](https://michalkow.github.io/skills/wizard), which is how `fly` or `gh` gets set up when a precondition is missing; and [diagnosing-bugs](https://michalkow.github.io/skills/diagnosing-bugs), which is the next move when the Action fails or the check comes back unhealthy. [ask-michal](https://michalkow.github.io/skills/ask-michal) routes you over the whole set.

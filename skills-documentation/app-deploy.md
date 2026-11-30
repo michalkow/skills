@@ -1,61 +1,79 @@
 ## What it does
 
-`app-deploy` puts **main** on Fly.io. Before anything else it checks the current branch. When that branch is not `main`, it checks out `main`, then runs `git pull`. The rest of the skill runs only after that pull: `pnpm app:deploy` from the repo root, then asking `fly` whether the app is actually up. The tree that goes up is that updated `main`, and a zero exit from the deploy command is not success. The run is done when Fly reports the app **healthy** — machines in the expected state, health checks passing — or when it can name why that is not true.
+`app-deploy` puts one Deployment environment on Fly.io. With no argument that environment is always **development**, from `main`. Production runs only when you pass `production`, and then the tree is the `production` branch.
+
+It imports that environment's secrets before the deploy. A zero exit from the deploy command is not success. The run is done when Fly reports the app **healthy** — machines in the expected state, health checks passing — or when it can name why that is not true.
 
 ## When to reach for it
 
-You invoke this by typing `/app-deploy` — the [agent](https://michalkow.github.io/skills/dictionary/agent) won't reach for it on its own. Typing it is the go-ahead; it will not ask again.
+You invoke this by typing `/app-deploy` — the [agent](https://michalkow.github.io/skills/dictionary/agent) won't reach for it on its own. Typing it is the go-ahead; it will not ask again. An argument names the environment: `/app-deploy production` deploys Production.
 
 | Your situation | Reach for |
 | --- | --- |
-| Latest `main` should be what Fly is running | `/app-deploy` |
-| You are on a feature branch you want live | Land it on `main` first |
+| Latest `main` should be what Development is running | `/app-deploy` |
+| The `production` branch should go up by a deploy you run yourself | `/app-deploy production` |
+| You are on a feature branch you want live | Land it on that environment's branch first |
+| `main` should become what Production is running, and CI migrates and deploys | [push-to-production](https://michalkow.github.io/skills/push-to-production) |
 | Fly is not installed, you are not logged in, or the app has never been created | [wizard](https://michalkow.github.io/skills/wizard), or do that setup yourself |
 | The deploy came back unhealthy, and you want to know why | [diagnosing-bugs](https://michalkow.github.io/skills/diagnosing-bugs) |
 | The code is not built yet | [implement](https://michalkow.github.io/skills/implement) or [implement-spec](https://michalkow.github.io/skills/implement-spec) first |
-| CI promotes `main` to `production` and deploys that branch | [push-to-production](https://michalkow.github.io/skills/push-to-production) |
 
 ## Prerequisites
 
-The branch check is the first prerequisite, and it always runs before the rest of the skill. The current branch is `main`. When it is not, the skill checks out `main`, then runs `git pull`. Already up to date still continues. The pull has to succeed before `pnpm app:deploy` or the Fly check. A dirty tree that blocks the checkout or the pull stops the run.
+The branch check always runs first. Development checks out `main`. Every other environment checks out the branch of the same name, then `git pull --ff-only`. Already up to date still continues. A dirty tree stops the run before any deploy.
 
-The repo root must define `pnpm app:deploy`. `fly` (or `flyctl`) must be on your `PATH` and authenticated (`fly auth whoami`). `apps/shared/fly.toml` must exist — that is the Fly app this skill talks to. If any of those are missing it stops and names which, rather than installing the CLI, logging you in, or creating an app.
+The root `package.json` must define `app:secrets:<environment>` and `app:deploy:<environment>`. `fly` must be on your `PATH` and authenticated (`fly auth whoami`). The env file and Fly config those scripts name must already exist. If any of those are missing it stops and names which, rather than installing the CLI, logging you in, creating an app, or copying an env example.
+
+## Secrets, then the deploy
+
+Every environment gets its secrets imported before its image goes up, so the new release boots with that environment's current runtime values. The scripts are `pnpm app:secrets:<environment>` and then `pnpm app:deploy:<environment>`. The bare `app:deploy` script only prints the environment names and exits.
+
+A **repair** is a lint, type, or compile error in the repo. The fix touches only the files the diagnostic names, leaves behavior unchanged apart from making that diagnostic pass, and the failed command runs again. Secrets that already succeeded stay as they are. The repair stays uncommitted, and the report names it.
+
+**Serious** is everything else: missing or rejected secrets, auth, a missing Fly app, a lockfile failure, a migration the new code needs, or a fix that would change behavior. The run stops and tells you. This deploy does not migrate. Schema changes go through the Deploy app workflow, or through [push-to-production](https://michalkow.github.io/skills/push-to-production) when the target is Production.
 
 ## Healthy is the done signal
 
-The tree that goes up is **main** after a pull, not the branch you happened to be on. Already up to date is the continue case, not a stop.
+The deploy command returning 0 means Fly accepted the release, not that the process is serving traffic. After that, `fly status`, `checks list`, and `machine list` run against the config the deploy script names. **Healthy** is those three agreeing that the machines are up and the checks pass.
 
-`pnpm app:deploy` returning 0 means Fly accepted the release, not that the process is serving traffic. The skill's whole job after that command is the independent `fly` check: `status`, `checks list`, `machine list`. **Healthy** is those three agreeing that the machines are up and the checks pass.
+A machine still `starting` is waited out and re-checked. `failed`, `crashed`, or a check in `warning` / `critical` is **Unhealthy**, and the report includes a recent log excerpt. An unhealthy app is serious: the release stays where it is.
 
-A machine still `starting` is waited out and re-checked. `failed`, `crashed`, or a check in `warning` / `critical` is **Unhealthy**, and the report includes a recent log excerpt. The skill does not redeploy, roll back, or start a diagnosis on its own.
-
-Scale-to-zero apps are the exception that is still healthy: a `stopped` machine is expected when `auto_stop_machines` is on. The skill does not start one just to probe it.
+Scale-to-zero apps are still healthy when `auto_stop_machines` is on and `min_machines_running` is 0. A `stopped` machine is expected then, and the skill leaves it stopped.
 
 ## Common questions
 
-**Does a successful `pnpm app:deploy` mean the app is up?**
+**Which environment does `/app-deploy` deploy?**
 
-No. That is the whole point of the skill. The command can exit 0 while a machine is still `starting`, a check is `critical`, or the process crashed on boot. The run reports **Healthy** only after `fly` says so.
+Development, from `main`. Production runs when the argument is `production`, from the `production` branch. Any other name deploys only when the repo has both scripts for it (`staging`, `canary`). A name the scripts do not list stops the run.
+
+**Does a successful deploy command mean the app is up?**
+
+The run reports **Healthy** only after `fly` says so. The command can exit 0 while a machine is still `starting`, a check is `critical`, or the process crashed on boot.
 
 **Will it deploy the branch I'm on?**
 
-No. It checks out `main` and pulls, then deploys that. A feature-branch checkout is not what Fly gets. Already up to date still continues.
+It deploys the environment's branch after a fast-forward pull. A feature-branch checkout is not what Fly gets. Development is `main`. Production is `production`.
 
-**Will it create a Fly app, or deploy from CI?**
+**Will it fix a failed build?**
 
-Neither. It runs the repo's `app:deploy` script against the app `apps/shared/fly.toml` already names. There is no "create if missing", and nothing watches your merges. When CI promotes `main` to `production` and deploys that branch, that is [push-to-production](https://michalkow.github.io/skills/push-to-production).
+A lint, type, or compile error in this repo is a repair: it fixes that diagnostic and reruns the command that failed. Missing secrets, a bad login, a migration, or a change in behavior is serious, and the run stops and tells you.
+
+**Will it create a Fly app, or migrate the database?**
+
+Neither. It deploys the app the environment's Fly config already names, and it imports secrets from the env file that already exists. Migrations stay on the Deploy app workflow.
 
 ## It's working if
 
 - You typed `/app-deploy`. It did not fire because you mentioned Fly in passing.
-- It checked the branch first. When the checkout was not `main`, it checked out `main`, then `git pull`, and only then ran `pnpm app:deploy`. Already up to date still continues.
-- After `pnpm app:deploy` succeeds, it still runs `fly status` / `checks list` / `machine list` before claiming success.
+- With no argument it checked out `main`. With `production` it checked out `production`. Already up to date still continues.
+- `pnpm app:secrets:<environment>` finished before `pnpm app:deploy:<environment>` started.
+- A lint or build error was fixed in the named files, and the failed command ran again. The report lists that repair as uncommitted.
+- A missing secret, auth failure, or migration stopped the run with a report, and nothing was migrated.
+- After the deploy succeeds, it still runs `fly status` / `checks list` / `machine list` before claiming success.
 - **Healthy** only appears when the machines are in the expected state and every check is `passing`.
-- A failed deploy is reported as **Deploy failed**, and no health check is run against it.
-- An **Unhealthy** report names the failing machine or check and includes a log excerpt, not a second deploy.
 
 ## Where it fits
 
-`app-deploy` is a reach-for-it-anytime standalone. It sits after the code is on `main`, not inside the build chain.
+`app-deploy` is a reach-for-it-anytime standalone. It sits after the code is on the environment's branch, not inside the build chain.
 
-Its neighbours are [push-to-production](https://michalkow.github.io/skills/push-to-production), which promotes `main` to `production` and watches the GitHub Actions deploy instead of running `pnpm app:deploy`; [implement](https://michalkow.github.io/skills/implement) / [implement-spec](https://michalkow.github.io/skills/implement-spec), which produce that code; [wizard](https://michalkow.github.io/skills/wizard), which is how Fly gets set up when the preconditions are missing; and [diagnosing-bugs](https://michalkow.github.io/skills/diagnosing-bugs), which is the next move when the check comes back unhealthy. [ask-michal](https://michalkow.github.io/skills/ask-michal) routes you over the whole set.
+Its neighbours are [push-to-production](https://michalkow.github.io/skills/push-to-production), which promotes `main` to `production` and watches the GitHub Actions deploy (that workflow migrates); [implement](https://michalkow.github.io/skills/implement) / [implement-spec](https://michalkow.github.io/skills/implement-spec), which produce that code; [wizard](https://michalkow.github.io/skills/wizard), which is how Fly gets set up when the preconditions are missing; and [diagnosing-bugs](https://michalkow.github.io/skills/diagnosing-bugs), which is the next move when the check comes back unhealthy. [ask-michal](https://michalkow.github.io/skills/ask-michal) routes you over the whole set.
