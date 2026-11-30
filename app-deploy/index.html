@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://michalkow.github.io/skills/app-deploy/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>app-deploy - michalkow-skills</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "app-deploy";
+        var mkdocs_page_input_path = "app-deploy.md";
+        var mkdocs_page_url = "/skills/app-deploy/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> michalkow-skills
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Engineering</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" >User-invoked</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../ask-michal/">ask-michal</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../grill-with-docs/">grill-with-docs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../asking-with-docs/">asking-with-docs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../triage/">triage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../improve-codebase-architecture/">improve-codebase-architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../setup-michalkow-skills/">setup-michalkow-skills</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../to-spec/">to-spec</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../to-tickets/">to-tickets</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../implement/">implement</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../implement-pr/">implement-pr</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../fix-pr/">fix-pr</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../fix-posthog-issue/">fix-posthog-issue</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../implement-spec/">implement-spec</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../wayfinder/">wayfinder</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../retro/">retro</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">app-deploy</a>
+    <ul class="current">
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../push-to-production/">push-to-production</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../drizzle-migrate/">drizzle-migrate</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../stktk-upgrade/">stktk-upgrade</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../m5kdev-update/">m5kdev-update</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../m5kdev-setup-project/">m5kdev-setup-project</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../create-verification-skill/">create-verification-skill</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../maintain-verification-skill/">maintain-verification-skill</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../council/">council</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../research-council/">research-council</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../changeset-add/">changeset-add</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../delete-comment/">delete-comment</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Model-invoked</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../m5kdev-setup-documentation/">m5kdev-setup-documentation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../prototype/">prototype</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../diagnosing-bugs/">diagnosing-bugs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../research/">research</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../tdd/">tdd</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../domain-modeling/">domain-modeling</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../codebase-design/">codebase-design</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../code-review/">code-review</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../pr/">pr</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../resolving-merge-conflicts/">resolving-merge-conflicts</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../wizard/">wizard</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Productivity</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >User-invoked</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../grill-me/">grill-me</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../handoff/">handoff</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../teach/">teach</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../to-questionnaire/">to-questionnaire</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../wait-what/">wait-what</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Model-invoked</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../grilling/">grilling</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../asking/">asking</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../writing-for-agents/">writing-for-agents</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Dictionary</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/afk/">AFK</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/agents-md/">AGENTS.md</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/ai/">AI</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/ax/">AX</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/agent/">Agent</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/agent-mode/">Agent mode</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/attention-budget/">Attention budget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/attention-degradation/">Attention degradation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/attention-relationship/">Attention relationship</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/autocompact/">Autocompact</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/automated-check/">Automated check</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/automated-review/">Automated review</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/cache-tokens/">Cache tokens</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/clearing/">Clearing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/compaction/">Compaction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/context/">Context</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/context-pointer/">Context pointer</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/context-window/">Context window</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/contextual-knowledge/">Contextual knowledge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/dx/">DX</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/design-concept/">Design concept</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/effort/">Effort</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/environment/">Environment</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/filesystem/">Filesystem</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/grilling/">Grilling</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/hallucination/">Hallucination</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/handoff/">Handoff</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/handoff-artifact/">Handoff artifact</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/harness/">Harness</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/human-review/">Human review</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/human-in-the-loop/">Human-in-the-loop</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/inference/">Inference</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/input-tokens/">Input tokens</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/knowledge-cutoff/">Knowledge cutoff</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/mcp/">MCP</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/memory-system/">Memory system</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/model/">Model</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/model-provider/">Model provider</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/model-provider-request/">Model provider request</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/next-token-prediction/">Next-token prediction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/non-determinism/">Non-determinism</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/output-tokens/">Output tokens</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/parameters/">Parameters</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/parametric-knowledge/">Parametric knowledge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/permission-mode/">Permission mode</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/permission-request/">Permission request</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/prefix-cache/">Prefix cache</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/primary-source/">Primary source</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/progressive-disclosure/">Progressive disclosure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/prototyping/">Prototyping</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/sandbox/">Sandbox</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/secondary-source/">Secondary source</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/session/">Session</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/skill/">Skill</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/smart-zone/">Smart zone</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/spec/">Spec</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/stateful/">Stateful</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/stateless/">Stateless</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/subagent/">Subagent</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/sycophancy/">Sycophancy</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/system-prompt/">System prompt</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/ticket/">Ticket</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/token/">Token</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/tool/">Tool</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/tool-call/">Tool call</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/tool-result/">Tool result</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/training/">Training</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/turn/">Turn</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dictionary/vibe-coding/">Vibe coding</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">michalkow-skills</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Engineering</li>
+          <li class="breadcrumb-item">User-invoked</li>
+      <li class="breadcrumb-item active">app-deploy</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/michalkow/skills/edit/master/docs/app-deploy.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h2 id="what-it-does">What it does</h2>
+<p><code>app-deploy</code> puts one Deployment environment on Fly.io. With no argument that environment is always <strong>development</strong>, from <code>main</code>. Production runs only when you pass <code>production</code>, and then the tree is the <code>production</code> branch.</p>
+<p>It imports that environment's secrets before the deploy. A zero exit from the deploy command is not success. The run is done when Fly reports the app <strong>healthy</strong> — machines in the expected state, health checks passing — or when it can name why that is not true.</p>
+<h2 id="when-to-reach-for-it">When to reach for it</h2>
+<p>You invoke this by typing <code>/app-deploy</code> — the <a href="https://michalkow.github.io/skills/dictionary/agent">agent</a> won't reach for it on its own. Typing it is the go-ahead; it will not ask again. An argument names the environment: <code>/app-deploy production</code> deploys Production.</p>
+<table>
+<thead>
+<tr>
+<th>Your situation</th>
+<th>Reach for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latest <code>main</code> should be what Development is running</td>
+<td><code>/app-deploy</code></td>
+</tr>
+<tr>
+<td>The <code>production</code> branch should go up by a deploy you run yourself</td>
+<td><code>/app-deploy production</code></td>
+</tr>
+<tr>
+<td>You are on a feature branch you want live</td>
+<td>Land it on that environment's branch first</td>
+</tr>
+<tr>
+<td><code>main</code> should become what Production is running, and CI migrates and deploys</td>
+<td><a href="https://michalkow.github.io/skills/push-to-production">push-to-production</a></td>
+</tr>
+<tr>
+<td>Fly is not installed, you are not logged in, or the app has never been created</td>
+<td><a href="https://michalkow.github.io/skills/wizard">wizard</a>, or do that setup yourself</td>
+</tr>
+<tr>
+<td>The deploy came back unhealthy, and you want to know why</td>
+<td><a href="https://michalkow.github.io/skills/diagnosing-bugs">diagnosing-bugs</a></td>
+</tr>
+<tr>
+<td>The code is not built yet</td>
+<td><a href="https://michalkow.github.io/skills/implement">implement</a> or <a href="https://michalkow.github.io/skills/implement-spec">implement-spec</a> first</td>
+</tr>
+</tbody>
+</table>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>The branch check always runs first. Development checks out <code>main</code>. Every other environment checks out the branch of the same name, then <code>git pull --ff-only</code>. Already up to date still continues. A dirty tree stops the run before any deploy.</p>
+<p>The root <code>package.json</code> must define <code>app:secrets:&lt;environment&gt;</code> and <code>app:deploy:&lt;environment&gt;</code>. <code>fly</code> must be on your <code>PATH</code> and authenticated (<code>fly auth whoami</code>). The env file and Fly config those scripts name must already exist. If any of those are missing it stops and names which, rather than installing the CLI, logging you in, creating an app, or copying an env example.</p>
+<h2 id="secrets-then-the-deploy">Secrets, then the deploy</h2>
+<p>Every environment gets its secrets imported before its image goes up, so the new release boots with that environment's current runtime values. The scripts are <code>pnpm app:secrets:&lt;environment&gt;</code> and then <code>pnpm app:deploy:&lt;environment&gt;</code>. The bare <code>app:deploy</code> script only prints the environment names and exits.</p>
+<p>A <strong>repair</strong> is a lint, type, or compile error in the repo. The fix touches only the files the diagnostic names, leaves behavior unchanged apart from making that diagnostic pass, and the failed command runs again. Secrets that already succeeded stay as they are. The repair stays uncommitted, and the report names it.</p>
+<p><strong>Serious</strong> is everything else: missing or rejected secrets, auth, a missing Fly app, a lockfile failure, a migration the new code needs, or a fix that would change behavior. The run stops and tells you. This deploy does not migrate. Schema changes go through the Deploy app workflow, or through <a href="https://michalkow.github.io/skills/push-to-production">push-to-production</a> when the target is Production.</p>
+<h2 id="healthy-is-the-done-signal">Healthy is the done signal</h2>
+<p>The deploy command returning 0 means Fly accepted the release, not that the process is serving traffic. After that, <code>fly status</code>, <code>checks list</code>, and <code>machine list</code> run against the config the deploy script names. <strong>Healthy</strong> is those three agreeing that the machines are up and the checks pass.</p>
+<p>A machine still <code>starting</code> is waited out and re-checked. <code>failed</code>, <code>crashed</code>, or a check in <code>warning</code> / <code>critical</code> is <strong>Unhealthy</strong>, and the report includes a recent log excerpt. An unhealthy app is serious: the release stays where it is.</p>
+<p>Scale-to-zero apps are still healthy when <code>auto_stop_machines</code> is on and <code>min_machines_running</code> is 0. A <code>stopped</code> machine is expected then, and the skill leaves it stopped.</p>
+<h2 id="common-questions">Common questions</h2>
+<p><strong>Which environment does <code>/app-deploy</code> deploy?</strong></p>
+<p>Development, from <code>main</code>. Production runs when the argument is <code>production</code>, from the <code>production</code> branch. Any other name deploys only when the repo has both scripts for it (<code>staging</code>, <code>canary</code>). A name the scripts do not list stops the run.</p>
+<p><strong>Does a successful deploy command mean the app is up?</strong></p>
+<p>The run reports <strong>Healthy</strong> only after <code>fly</code> says so. The command can exit 0 while a machine is still <code>starting</code>, a check is <code>critical</code>, or the process crashed on boot.</p>
+<p><strong>Will it deploy the branch I'm on?</strong></p>
+<p>It deploys the environment's branch after a fast-forward pull. A feature-branch checkout is not what Fly gets. Development is <code>main</code>. Production is <code>production</code>.</p>
+<p><strong>Will it fix a failed build?</strong></p>
+<p>A lint, type, or compile error in this repo is a repair: it fixes that diagnostic and reruns the command that failed. Missing secrets, a bad login, a migration, or a change in behavior is serious, and the run stops and tells you.</p>
+<p><strong>Will it create a Fly app, or migrate the database?</strong></p>
+<p>Neither. It deploys the app the environment's Fly config already names, and it imports secrets from the env file that already exists. Migrations stay on the Deploy app workflow.</p>
+<h2 id="its-working-if">It's working if</h2>
+<ul>
+<li>You typed <code>/app-deploy</code>. It did not fire because you mentioned Fly in passing.</li>
+<li>With no argument it checked out <code>main</code>. With <code>production</code> it checked out <code>production</code>. Already up to date still continues.</li>
+<li><code>pnpm app:secrets:&lt;environment&gt;</code> finished before <code>pnpm app:deploy:&lt;environment&gt;</code> started.</li>
+<li>A lint or build error was fixed in the named files, and the failed command ran again. The report lists that repair as uncommitted.</li>
+<li>A missing secret, auth failure, or migration stopped the run with a report, and nothing was migrated.</li>
+<li>After the deploy succeeds, it still runs <code>fly status</code> / <code>checks list</code> / <code>machine list</code> before claiming success.</li>
+<li><strong>Healthy</strong> only appears when the machines are in the expected state and every check is <code>passing</code>.</li>
+</ul>
+<h2 id="where-it-fits">Where it fits</h2>
+<p><code>app-deploy</code> is a reach-for-it-anytime standalone. It sits after the code is on the environment's branch, not inside the build chain.</p>
+<p>Its neighbours are <a href="https://michalkow.github.io/skills/push-to-production">push-to-production</a>, which promotes <code>main</code> to <code>production</code> and watches the GitHub Actions deploy (that workflow migrates); <a href="https://michalkow.github.io/skills/implement">implement</a> / <a href="https://michalkow.github.io/skills/implement-spec">implement-spec</a>, which produce that code; <a href="https://michalkow.github.io/skills/wizard">wizard</a>, which is how Fly gets set up when the preconditions are missing; and <a href="https://michalkow.github.io/skills/diagnosing-bugs">diagnosing-bugs</a>, which is the next move when the check comes back unhealthy. <a href="https://michalkow.github.io/skills/ask-michal">ask-michal</a> routes you over the whole set.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../retro/" class="btn btn-neutral float-left" title="retro"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../push-to-production/" class="btn btn-neutral float-right" title="push-to-production">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/michalkow/skills" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../retro/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../push-to-production/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
