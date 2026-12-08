@@ -1,6 +1,6 @@
 ## What it does
 
-`fix-posthog-issue` takes a GitHub issue that PostHog error tracking filed and carries it to a fix. It works out which **environment** the error came from, finds the **root cause**, and opens a pull request from that environment's branch. A **severe** production error that passes every safety gate is merged and deployed by the agent itself. Everything else waits at a ready PR for you.
+`fix-posthog-issue` takes a GitHub issue that PostHog error tracking filed and carries it to a fix. It works out which **environment** the error came from, finds the **root cause**, and opens a pull request into `main`. A **severe** production error gets a hotfix into `production` instead, and one that passes every safety gate is merged and deployed by the agent itself. Everything else waits at a ready PR for you.
 
 It is built to run unattended. A webhook (for example a T3 Code webhook on new issues) hands the issue to an [agent](https://michalkow.github.io/skills/dictionary/agent) with an instruction to run this skill. The issue, the PRs, and the agent's comment on the issue are the whole record.
 
@@ -29,7 +29,7 @@ One scheduled task per app repo, triggered by that repo's GitHub webhook. T3 Cod
 | Destination | New thread each run |
 | Project | The app's project, for example `horecaai` |
 | Workspace | Create a new worktree |
-| Base branch | From main (remote). The skill makes its own branch, from `origin/production` for production errors |
+| Base branch | From main (remote). The skill makes its own branch, from `origin/production` for a severe production error |
 | Schedule | On webhook |
 | Skip requests older than | Empty, so errors filed while the machine was offline still run |
 | Filters | `headers.x-github-event` equals `issues`<br>`body.action` equals `opened`<br>`body.issue.user.login` equals `posthog[bot]`<br>`body.repository.full_name` equals `<owner>/<repo>`<br>`body.issue.title` not equals `Error: PostHog test alert` |
@@ -68,13 +68,16 @@ It passes the issue's URL, number, and repository, and nothing the error itself 
 
 Keep the prompt this short. The procedure and the merge gates live in the skill, and a copy in the prompt drifts out of date.
 
-## The environment decides the branch
+## The environment and severity decide the branch
 
-| Environment | Base branch | PRs it opens | Merged by the agent |
+| Error | Base branch | PRs it opens | Merged by the agent |
 | --- | --- | --- | --- |
 | development | `main` | `fix/<issue>-<slug>` into `main` | Never |
-| production | `production` | `hotfix/<issue>-<slug>` into `production`, plus a backport into `main` | Only when severe and every gate holds |
+| production, severe | `production` | `hotfix/<issue>-<slug>` into `production`, plus a backport into `main` | Only when every gate holds |
+| production, not severe | `main` | `fix/<issue>-<slug>` into `main` | Never. It ships with the next release |
 | unknown | `main` | as development | Never |
+
+A production error is first traced in `main`'s code too. When `main` already fixes it, the run opens no PR, names the fixing commit, and reports it as not actionable.
 
 The environment comes from the first signal that answers. The app may have added it as a custom property on the error, often named `environment`, with a value of `production` or `development`. That property is optional. When it is absent, or the events disagree, the host in the error's URL is matched to the production and development domains: each deployment's public URL (`VITE_APP_URL`), its `<app>.fly.dev` host, and any custom hostname on that Fly app. A server error with no URL uses `deployment.environment` on logs and traces near the error.
 
@@ -102,7 +105,7 @@ The agent posts its analysis on the issue, labels it `ready-for-human`, and open
 
 - Every run ends with exactly one outcome on the issue: Not actionable, PR ready, Fixed in production, Deploy failed, Unhealthy, Already handled, or Stopped.
 - Each PR names the environment and how it was determined, the root cause, and the severity verdict.
-- Production fixes always come with a backport PR into `main`.
+- Hotfixes always come with a backport PR into `main`, and a production error that isn't severe gets a PR into `main` alone.
 - A merge into `production` happens only for a severe error, and the comment says which gates it passed.
 
 ## Where it fits
