@@ -1,5 +1,5 @@
 interface:
   display_name: "Stktk Upgrade"
-  short_description: "Publish then upgrade the stktk app"
+  short_description: "Patch-publish every package, then upgrade"
 policy:
   allow_implicit_invocation: false
