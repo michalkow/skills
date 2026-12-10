@@ -12,6 +12,7 @@ You invoke this by typing `/app-deploy` — the [agent](https://michalkow.github
 | --- | --- |
 | Latest `main` should be what Development is running | `/app-deploy` |
 | The `production` branch should go up by a deploy you run yourself | `/app-deploy production` |
+| Development on `main` should go up, then that `main` should be merged to `production` and Production deployed the same way | [app-deploy-full](https://michalkow.github.io/skills/app-deploy-full) |
 | You are on a feature branch you want live | Land it on that environment's branch first |
 | `main` should become what Production is running, and CI migrates and deploys | [push-to-production](https://michalkow.github.io/skills/push-to-production) |
 | Fly is not installed, you are not logged in, or the app has never been created | [wizard](https://michalkow.github.io/skills/wizard), or do that setup yourself |
@@ -76,4 +77,4 @@ Neither. It deploys the app the environment's Fly config already names, and it i
 
 `app-deploy` is a reach-for-it-anytime standalone. It sits after the code is on the environment's branch, not inside the build chain.
 
-Its neighbours are [push-to-production](https://michalkow.github.io/skills/push-to-production), which promotes `main` to `production` and watches the GitHub Actions deploy (that workflow migrates); [implement](https://michalkow.github.io/skills/implement) / [implement-spec](https://michalkow.github.io/skills/implement-spec), which produce that code; [wizard](https://michalkow.github.io/skills/wizard), which is how Fly gets set up when the preconditions are missing; and [diagnosing-bugs](https://michalkow.github.io/skills/diagnosing-bugs), which is the next move when the check comes back unhealthy. [ask-michal](https://michalkow.github.io/skills/ask-michal) routes you over the whole set.
+Its neighbours are [app-deploy-full](https://michalkow.github.io/skills/app-deploy-full), which runs this skill on `main`, merges `main` into `production`, then runs it again as production; [push-to-production](https://michalkow.github.io/skills/push-to-production), which promotes `main` to `production` and watches the GitHub Actions deploy (that workflow migrates); [implement](https://michalkow.github.io/skills/implement) / [implement-spec](https://michalkow.github.io/skills/implement-spec), which produce that code; [wizard](https://michalkow.github.io/skills/wizard), which is how Fly gets set up when the preconditions are missing; and [diagnosing-bugs](https://michalkow.github.io/skills/diagnosing-bugs), which is the next move when the check comes back unhealthy. [ask-michal](https://michalkow.github.io/skills/ask-michal) routes you over the whole set.

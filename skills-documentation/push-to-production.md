@@ -9,6 +9,7 @@ You invoke this by typing `/push-to-production` — the [agent](https://michalko
 | Your situation | Reach for |
 | --- | --- |
 | `main` should become what Production is running, and CI deploys that branch | `/push-to-production` |
+| Development should be deployed from `main` first, then `main` merged to `production`, then Production deployed by hand | [app-deploy-full](https://michalkow.github.io/skills/app-deploy-full) |
 | You want to deploy Development yourself, or a named environment such as Production | [app-deploy](https://michalkow.github.io/skills/app-deploy) |
 | Pending changesets should be written, not versioned | [changeset-add](https://michalkow.github.io/skills/changeset-add) |
 | `fly` is not installed, you are not logged in, or the app has never been created | [wizard](https://michalkow.github.io/skills/wizard), or do that setup yourself |
@@ -60,4 +61,4 @@ No. The Action can succeed while a machine is still `starting`, a check is `crit
 
 `push-to-production` is a reach-for-it-anytime standalone. It sits after the code and its pending changesets are on the branch, not inside the build chain.
 
-Its neighbours are [changeset-add](https://michalkow.github.io/skills/changeset-add), which writes a pending changeset and stops before `changeset version`; [app-deploy](https://michalkow.github.io/skills/app-deploy), which deploys one environment directly (development unless you name `production`) instead of the promotion; [wizard](https://michalkow.github.io/skills/wizard), which is how `fly` or `gh` gets set up when a precondition is missing; and [diagnosing-bugs](https://michalkow.github.io/skills/diagnosing-bugs), which is the next move when the Action fails or the check comes back unhealthy. [ask-michal](https://michalkow.github.io/skills/ask-michal) routes you over the whole set.
+Its neighbours are [changeset-add](https://michalkow.github.io/skills/changeset-add), which writes a pending changeset and stops before `changeset version`; [app-deploy](https://michalkow.github.io/skills/app-deploy), which deploys one environment directly (development unless you name `production`) instead of the promotion; [app-deploy-full](https://michalkow.github.io/skills/app-deploy-full), which deploys development, merges `main` into `production`, then deploys production by hand; [wizard](https://michalkow.github.io/skills/wizard), which is how `fly` or `gh` gets set up when a precondition is missing; and [diagnosing-bugs](https://michalkow.github.io/skills/diagnosing-bugs), which is the next move when the Action fails or the check comes back unhealthy. [ask-michal](https://michalkow.github.io/skills/ask-michal) routes you over the whole set.
