@@ -1,6 +1,6 @@
 ---
 name: m5kdev-setup-documentation
-description: Set up an m5kdev app's first user-facing documentation. Use when bootstrapping product guides from the repo, with user alignment and error-code FAQs; routine guide updates follow the project's existing documentation rules.
+description: Set up an m5kdev app's first user-facing documentation from behavior the app already has. Use when bootstrapping product guides from the repo, with user alignment and error-code FAQs. Finished docs for a feature that is not implemented yet are the user-invoked docs-first skill. Routine guide updates follow the project's existing documentation rules.
 ---
 
 # m5kdev Setup Documentation
@@ -25,7 +25,7 @@ Show the proposed audience, priority tasks, navigation, and scope. Ask a concise
 
 **Recommend a bottom FAQ section as the default for every task guide**, explaining likely problems and relevant error codes in the context of that task. Surface this recommendation during alignment. A shared error reference can supplement these sections when useful. Confirm the user's preference rather than silently imposing a new convention.
 
-If code and stated intent disagree, name the concrete difference and settle which behavior the guides should describe. Describe only behavior users can currently access; keep planned capabilities out of present-tense instructions. Ask about language choices only when configuration or prior instructions leave them unresolved.
+If code and stated intent disagree, name the concrete difference and settle which behavior the guides should describe. Describe only behavior users can currently access; keep planned capabilities out of present-tense instructions. Finished pages for a feature that is not implemented yet are `/docs-first`, which the user types. Ask about language choices only when configuration or prior instructions leave them unresolved.
 
 Proceed once the consequential questions are answered and the shared scope is clear. Continue independent inspection while waiting; leave dependent content unwritten until its answer arrives.
 

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Docs First"
+  short_description: "Write finished product docs before any code"
+policy:
+  allow_implicit_invocation: false

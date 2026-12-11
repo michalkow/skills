@@ -15,6 +15,7 @@ nav:
           - improve-codebase-architecture: improve-codebase-architecture.md
           - setup-michalkow-skills: setup-michalkow-skills.md
           - to-spec: to-spec.md
+          - docs-first: docs-first.md
           - to-tickets: to-tickets.md
           - implement: implement.md
           - implement-pr: implement-pr.md

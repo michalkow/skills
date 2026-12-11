@@ -9,6 +9,7 @@ It recommends a **bottom FAQ** on each task guide: what might go wrong, which er
 Type `/m5kdev-setup-documentation`, or the [agent](https://michalkow.github.io/skills/dictionary/agent) reaches for it when you ask to bootstrap an m5kdev app's product documentation.
 
 - Use it when the help site is missing or still describes the starter instead of your product.
+- For the finished guides and API reference of a feature that is not in the code yet, type `/docs-first`.
 - For routine changes to existing guides, follow the project's documentation rules.
 - To establish why the product exists, use [m5kdev-setup-project](https://michalkow.github.io/skills/m5kdev-setup-project).
 

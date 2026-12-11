@@ -22,6 +22,9 @@ The route most work travels. You have an idea and want it built.
    - **`/prototype`** to answer the question with throwaway code,
    - **`/handoff`** back what you learned, and reference it from the original idea thread.
 3. **Branch — is this a multi-session build?**
+
+   When the customer-facing docs should exist before any code, type **`/docs-first`** on this thread first. It writes the **as-shipped** guides and API reference from the spec you point at, or from the decisions already here, at the same depth as the product's current help, and it does not change application code. Guides for behavior the app already has stay with the project's documentation rules, or **`/m5kdev-setup-documentation`** for the first set.
+
    - **Yes** → **`/to-spec`** (turn the thread into a spec), then **`/to-tickets`** to split it into tracer-bullet tickets, each declaring its **blocking edges**. Then work the tickets one of these ways:
      - **`/implement`** per ticket, **`/clear`ing context between each one**. On a local tracker that's one file per ticket under `.scratch/<feature>/issues/`, worked blockers-first by hand; on a real tracker the edges become native blocking links, so any ticket whose blockers are done can be grabbed. Each ticket is self-contained, so the last one's context is disposable. Reach for **`/implement-pr`** instead when that ticket should go up as a pull request: the same build, then it opens the PR (calling **`/pr`** for the body).
      - **`/implement-spec`** for the whole spec in one run. It reads the tickets as a **task graph** and lands everything on one **integration branch**. It works the ready **frontier** sequentially on a **single checkout**. Reach for it when you'd rather orchestrate the build than drive each ticket yourself.
@@ -129,4 +132,6 @@ Rigor protocols for runs where the easy path is to fool yourself. Each one is us
 
 **`/m5kdev-setup-project`** — run once per project, before the first feature, and again when its purpose shifts. It reads the code, then grills you on the **why** (problem, users, outcome, non-goals, trade-offs), never the architecture, and writes `PROJECT.md`, the **north star**. A pointer in `AGENTS.md` makes every later agent check its work against it and flag anything that goes against it.
 
-**`/m5kdev-setup-documentation`** — bootstrap the app's user-facing guides. It reads the repo and existing documentation rules, aligns with you on readers and scope, then writes the guides in the configured locales. It recommends bottom FAQs explaining real error codes, likely causes, and recovery users can try themselves. Later guide updates follow the project's existing maintenance rules.
+**`/m5kdev-setup-documentation`** — bootstrap the app's user-facing guides from behavior the app already has. It reads the repo and existing documentation rules, aligns with you on readers and scope, then writes the guides in the configured locales. It recommends bottom FAQs explaining real error codes, likely causes, and recovery users can try themselves. Later guide updates follow the project's existing maintenance rules.
+
+**`/docs-first`** — write the finished customer-facing guides and API reference for a feature that is not implemented yet. It takes a spec you point at, or the decisions already in the thread, matches the product's existing help and API pages, and does not change application code. Reach for it when you want to read the as-shipped docs before the build. `/m5kdev-setup-documentation` is the other docs skill: behavior the app already has.
