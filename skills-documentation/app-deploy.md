@@ -35,6 +35,10 @@ The agent checks whether the expected image reached Fly before trying another bu
 
 No. A Production-only request stays on the Production branch. Changes that need promotion go through a full release. Local deployments require a compatible database.
 
+**What if GitHub Actions skipped deployment because of a cutover hold?**
+
+The agent checks what the hold covers. If it covers the workflow and the app guide separately permits manual releases, your direct command authorizes that manual deployment. The hold stays in place. A freeze that also covers manual releases still applies. Healthy machines running an older image do not count as a new release.
+
 ## It's working if
 
 - Your current worktree and uncommitted changes stay intact.

@@ -6,14 +6,18 @@ disable-model-invocation: true
 
 # App Deploy
 
-Own the requested deployment through verified health. The invocation authorizes that environment and routine repairs. Diagnose and fix failures as they occur. Continue without waiting for "fix and continue".
+Own the requested deployment through verified health. A direct `/app-deploy` request explicitly authorizes a manual app deployment and routine repairs for the selected environment only. Diagnose and fix failures as they occur. Continue without waiting for "fix and continue".
+
+## Check what a hold covers
+
+Read the target repo's current deployment guide, hold text and workflow conditions. A workflow file alone does not establish who deploys. A hold on **automatic delivery and manual workflow dispatch** covers GitHub Actions. When the guide separately permits explicitly requested manual Fly deployments, **leave that hold intact and proceed manually**. The direct skill invocation supplies that instruction. Do not require evidence for retiring the hold to run a separately permitted deployment.
+
+For example, TypeOrb's `docs/deployment.md` under **Integration cutover hold** separates manual app releases from held Actions jobs. Keep `.github/integration-cutover-hold.md` in place. Check schema compatibility and all manual release prerequisites. Never infer permission from a skipped job or historical exception. If the repository requires Actions exclusively, follow the matching run and never substitute a manual deploy. Respect freezes on manual releases, required approvals and unresolved safety conditions. Never run migrations, change deployment mode or bypass a failed runner.
 
 ## Run one release
 
-For an interrupted request, go straight to **Recover and continue** before issuing a new release. Starting fresh overwrites the shared journal.
-
 1. From the app root, read `package.json`, the deployment instructions and `.m5kdev.json` when present. Default to `development` on `main`. Other environments use their own branch. Accept only one configured environment with both corresponding `app:secrets:*` and `app:deploy:*` scripts. List the valid names on bad input. Never forward arbitrary arguments, including `full` or `resume`.
-2. If the runner is absent, use **Apps without the runner** below. For a local app with the release scripts, run `pnpm app:release` for Development or `pnpm app:release production` for Production, substituting the validated name for another target. Use the runner from a checkout with the committed local configuration if the caller's scripts are stale. Leave dirty files and occupied branches alone. The runner fetches the remote commit, prepares a detached checkout, stages secrets and verifies the tagged rollout.
+2. If the runner is absent, use **Manual releases without the runner** below, including for continuations. For an interrupted runner release, go to **Recover and continue** first. Otherwise run `pnpm app:release` for Development or `pnpm app:release production` for Production, substituting the validated name for another target. Use the runner from a checkout with the committed local configuration if the caller's scripts are stale. Leave dirty files and occupied branches alone. The runner fetches the remote commit, prepares a detached checkout, stages secrets and verifies the tagged rollout.
 3. Wait for completion. On failure or interruption, **recover below and continue**.
 4. Report **Healthy** for a runner release only on a successful exit with `stage: complete`, the requested `mode` and that deployment's health result. Include the branch, SHA, Fly app, machine and check counts and any recovery. Describe an intentionally sleeping app as such.
 
@@ -31,12 +35,12 @@ Read the error's `stage`, `category` and `message`. Run `pnpm app:release:status
 
 After each repair, **run** `pnpm app:release:resume` for the matching interrupted release with unchanged inputs. Start the original single command when bootstrap left no matching journal or the source or recorded env contents changed. Verify the new commit is in scope. Reuse path overrides. A local edit alone cannot repair a remote deployment.
 
-## Apps without the runner
+## Manual releases without the runner
 
-Use this path only for an existing manual app that lacks the runner. Never fall back because a runner command failed. Preserve deployment ownership. If Actions owns the target, inspect the matching run and health, avoid duplicate deployment and leave workflow configuration intact.
+If a workflow exists, check the deploy job for this branch and SHA. If a matching deployment is active, follow it. If the requested image already landed, verify it without redeploying. A successful resolver with skipped deploy jobs means **no workflow deployment**. Proceed with the authorized manual deployment below. On continuation, use the remote SHA and Fly image to identify completed work. Use the recovery guidance above without invoking missing `app:release:*` commands.
 
-For a legacy manual app, fetch the target branch and use a clean, detached worktree at its remote SHA. Resolve ignored env inputs as above and install frozen dependencies. Run `pnpm app:secrets:<environment>` then `pnpm app:deploy:<environment>`, respecting scripts that already import secrets. Retry only the failed step after repair. If Fly accepted the image, recheck that image before rebuilding. Verify Fly status, machines, checks and configured readiness for up to five minutes. Require the configured minimum and passing checks on started machines. Only allow stopped machines with auto-stop and zero minimum. Remove temporary secret copies and owned worktrees on exit.
+For a legacy manual app, fetch the target branch and use a clean, detached worktree at its remote SHA. Install frozen dependencies. Place the verified target env file at the path the scripts read, ignored and mode `0600`. Run `pnpm app:secrets:<environment>` then `pnpm app:deploy:<environment>`, respecting scripts that already import secrets. Retry only the failed step after repair. If Fly accepted the image, recheck that image before rebuilding. Verify Fly status, machines, checks and configured readiness for up to five minutes. Require the configured minimum and passing checks on started machines. Only allow stopped machines with auto-stop and zero minimum. Remove temporary secret copies and owned worktrees on exit. Report **Healthy** only for the verified target image.
 
 ## When intervention is necessary
 
-Preserve holds, reviews, credentials and usage caps. On a quota or billing error, end hosted attempts and continue local diagnosis. No migrations, rollback or mode changes. Investigate unknown failures and try independent safe fixes first. If access, a required promotion, schema work, a product decision or an unresolved fault still prevents progress, report **Blocked** with the exact stage, evidence, work completed, live release state and smallest missing action. Never claim success on an old healthy image.
+Preserve required reviews, credentials and usage caps. On a quota or billing error, end hosted attempts and continue local diagnosis. No migrations, rollback or mode changes. Investigate unknown failures and try independent safe fixes first. If access, a required promotion, schema work, a product decision or an unresolved fault still prevents progress, report **Blocked** with the exact stage, evidence, work completed, live release state and smallest missing action. Never claim success on an old healthy image.
