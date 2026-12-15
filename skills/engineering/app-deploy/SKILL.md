@@ -1,64 +1,42 @@
 ---
 name: app-deploy
-description: Import one environment's Fly secrets and deploy it — development when none is named, otherwise the named one (production deploys Production) — then confirm that app is healthy.
+description: Deploy one Fly environment, fix recoverable failures and continue until healthy. Defaults to Development.
 disable-model-invocation: true
 ---
 
 # App Deploy
 
-Deploy is not done when `pnpm app:deploy:<environment>` exits 0. It is done when Fly reports that environment's app **healthy**.
+Own the requested deployment through verified health. The invocation authorizes that environment and routine repairs. Diagnose and fix failures as they occur. Continue without waiting for "fix and continue".
 
-Typing `/app-deploy` is the go-ahead for **development**. Typing `/app-deploy <environment>` is the go-ahead for that environment. Do not ask again.
+## Run one release
 
-This run imports that environment's secrets, then deploys its branch. It does not migrate the database.
+For an interrupted request, go straight to **Recover and continue** before issuing a new release. Starting fresh overwrites the shared journal.
 
-## Environment
+1. From the app root, read `package.json`, the deployment instructions and `.m5kdev.json` when present. Default to `development` on `main`. Other environments use their own branch. Accept only one configured environment with both corresponding `app:secrets:*` and `app:deploy:*` scripts. List the valid names on bad input. Never forward arbitrary arguments, including `full` or `resume`.
+2. If the runner is absent, use **Apps without the runner** below. For a local app with the release scripts, run `pnpm app:release` for Development or `pnpm app:release production` for Production, substituting the validated name for another target. Use the runner from a checkout with the committed local configuration if the caller's scripts are stale. Leave dirty files and occupied branches alone. The runner fetches the remote commit, prepares a detached checkout, stages secrets and verifies the tagged rollout.
+3. Wait for completion. On failure or interruption, **recover below and continue**.
+4. Report **Healthy** for a runner release only on a successful exit with `stage: complete`, the requested `mode` and that deployment's health result. Include the branch, SHA, Fly app, machine and check counts and any recovery. Describe an intentionally sleeping app as such.
 
-Read the root `package.json` scripts. They are the commands.
+## Recover and continue
 
-No argument → `development`. An argument is that environment's name (`production` deploys Production). Done when both `app:secrets:<environment>` and `app:deploy:<environment>` exist. Any other argument: stop and list the `app:deploy:*` names. Leave every other environment undeployed.
+Read the error's `stage`, `category` and `message`. Run `pnpm app:release:status` and check `mode`, `source`, app, image label and failure against this request. A bootstrap failure may leave an older journal. Never resume a different environment, a full release or another operator's run.
 
-The unsuffixed `app:deploy` and `app:secrets` scripts print those names and exit 1. They are not a deploy.
+| Evidence | Action |
+| --- | --- |
+| Missing binary, dependencies or stale links | Restore the project's Node and pnpm on PATH. Use `pnpm install --frozen-lockfile` for missing workspace tools. Check installed Fly CLI locations and existing authentication before requesting access. |
+| Missing or rejected env inputs | Check the calling checkout, then the primary checkout from `git worktree list --porcelain` and other known checkouts of this repo. Verify the file's `APP_ENV`, `APP_SLUG` and target config without printing secrets. Supply a uniquely verified file via e.g. `M5KDEV_ENV_DEVELOPMENT=/absolute/path/.env.development` on every relevant command. Never guess values or substitute local, example or another environment's credentials. `pnpm app:release:doctor` checks **all** environments. An unrelated missing file cannot block this request. |
+| Lock or interruption | Follow the active process. Clear only a confirmed stale runner lock after verifying the recorded PID and absence of an active release. |
+| Transport, startup, readiness or health failure | Check the recorded label against `fly machine list -a <app> --json`, Fly checks and recent `fly logs -a <app> --no-tail`. Keep diagnostics redacted. If the image landed, verify it through the runner. For a confirmed transient fault, allow one delayed resume after the runner's retries within the service budget. Investigate persistent failures before any further attempt. |
+| Build, lockfile, hook or runtime failure | Reproduce on the pinned source in an isolated checkout. Fix the smallest demonstrated cause, test the failed path and run relevant checks. For Development, open and follow a focused repair PR to `main` under the repo's normal rules. Resolve failing checks and merge when permitted. Never push fixes straight to a release branch or expand a single target into a promotion. |
 
-**Branch.** `development` is `main`. Every other environment is the git branch of the same name. The tree that goes up is that branch.
+After each repair, **run** `pnpm app:release:resume` for the matching interrupted release with unchanged inputs. Start the original single command when bootstrap left no matching journal or the source or recorded env contents changed. Verify the new commit is in scope. Reuse path overrides. A local edit alone cannot repair a remote deployment.
 
-## Prerequisite
+## Apps without the runner
 
-Always, before any other step. Working directory is the repo root. The tree is clean. A dirty tree: stop and name it.
+Use this path only for an existing manual app that lacks the runner. Never fall back because a runner command failed. Preserve deployment ownership. If Actions owns the target, inspect the matching run and health, avoid duplicate deployment and leave workflow configuration intact.
 
-Current branch is the environment's branch. If it is not: `git checkout <branch>`. Then `git pull --ff-only`. Needs network. Done when `git pull` exits 0 — already up to date, or a fast-forward. Only then continue. Non-zero: show the output and stop. Do not stash, merge, rebase, or deploy from another branch.
+For a legacy manual app, fetch the target branch and use a clean, detached worktree at its remote SHA. Resolve ignored env inputs as above and install frozen dependencies. Run `pnpm app:secrets:<environment>` then `pnpm app:deploy:<environment>`, respecting scripts that already import secrets. Retry only the failed step after repair. If Fly accepted the image, recheck that image before rebuilding. Verify Fly status, machines, checks and configured readiness for up to five minutes. Require the configured minimum and passing checks on started machines. Only allow stopped machines with auto-stop and zero minimum. Remove temporary secret copies and owned worktrees on exit.
 
-## Steps
+## When intervention is necessary
 
-1. **Preconditions.** `fly` is on `PATH`, and `fly auth whoami` succeeds. The `--config` and `--env` paths named by `app:secrets:<environment>` and by `app:deploy:<environment>` exist. Done when all of these hold. Stop and name whichever is missing. Do not install `fly`, log in, create an app, or copy an env example.
-
-2. **Secrets.** From the repo root, run `pnpm app:secrets:<environment>`. Needs network. Done when it exits 0. On failure, apply a **repair** or stop as **serious** (below). Leave deploy unstarted until this exits 0.
-
-3. **Deploy.** From the repo root, run `pnpm app:deploy:<environment>`. Wait — deploys take minutes, and this needs network. Done when it exits 0. On failure, apply a **repair** or stop as **serious**. When secrets already exited 0, rerun deploy only. Run that script. Do not substitute `fly deploy`.
-
-4. **Health check.** Use `fly` against the `--config` from `app:deploy:<environment>` (`-c` that file, or `-a` from its `app` field). Unfamiliar flag → `fly <cmd> --help`. Run:
-
-   - `fly status -c <config>`
-   - `fly checks list -c <config>`
-   - `fly machine list -c <config>`
-
-   **Healthy** means every listed machine is `started`, and every health check is `passing`. No checks configured is fine if every machine is `started`. A machine still `starting`: wait and re-check. `failed`, `crashed`, or a check in `warning`/`critical` is not healthy.
-
-   `min_machines_running` of 1 or more: at least that many machines are `started`. A fully stopped app is not healthy.
-
-   `auto_stop_machines` without that minimum: a `stopped` machine is expected. Healthy then means no `failed`/`crashed` machines, and every machine that is `started` has passing checks. Leave a stopped machine stopped.
-
-   If not healthy: fetch recent logs without following, then report. An unhealthy app is **serious**. Leave that release in place.
-
-5. **Report** exactly one of:
-
-   - **Healthy** — environment, branch, SHA, app name, hostname, machine count, check summary, and any repair (files changed, still uncommitted).
-   - **Failed** — which command, and why it was serious.
-   - **Unhealthy** — which machines or checks failed, plus the log excerpt.
-   - **Stopped** — which step, and the output.
-
-## Repair
-
-A **repair** is a lint, type, or compile error in this repo. The fix is local, touches only the files the diagnostic names, and leaves behavior unchanged apart from making that diagnostic pass. Apply it, then rerun the command that failed. Skip the prerequisite. Secrets already exited 0: rerun deploy only. The same diagnostic after a repair is **serious**.
-
-**Serious** means anything else: missing or rejected secrets, auth, a missing Fly app, a lockfile or dependency failure, a migration the new code needs, an unclear cause, or a fix that would change behavior. Stop and report it to the user. Leave the database, the Fly release, and the git history as they are. A repair already applied stays uncommitted in the working tree.
+Preserve holds, reviews, credentials and usage caps. On a quota or billing error, end hosted attempts and continue local diagnosis. No migrations, rollback or mode changes. Investigate unknown failures and try independent safe fixes first. If access, a required promotion, schema work, a product decision or an unresolved fault still prevents progress, report **Blocked** with the exact stage, evidence, work completed, live release state and smallest missing action. Never claim success on an old healthy image.

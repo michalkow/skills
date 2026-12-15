@@ -1,5 +1,5 @@
 interface:
   display_name: "App Deploy Full"
-  short_description: "Deploy main, merge it to production, then deploy production"
+  short_description: "Repair and resume local releases through Production"
 policy:
   allow_implicit_invocation: false
