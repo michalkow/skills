@@ -17,10 +17,16 @@ Look facts up yourself. In a repo, read the glossary, the ADRs, the docs, and th
 
 When you think they are about to make a mistake, push back once and cite the source — their own sentence, the ADR, the glossary term, or the code. Then take whatever they decide.
 
-Ask every gap in one round. Number each question and give your recommended answer. In Cursor use the `AskQuestion` tool. In Codex use `ask_user_question`. If neither is available, format each question like so:
+Ask every gap in one round. Number each question and give your recommended answer. Format each question like so:
 
 ```
-❓ **Q1** - **<question title>**: <question body>
+❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+
+➡️ <your recommended answer>
+
+---
+
+❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
 
 ➡️ <your recommended answer>
 ```
