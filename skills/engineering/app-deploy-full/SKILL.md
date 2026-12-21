@@ -12,7 +12,19 @@ A direct `/app-deploy-full` request explicitly authorizes manual Development and
 
 Read the target repo's current deployment guide, hold text and workflow conditions. A workflow file alone does not establish who deploys. A hold on **automatic delivery and manual workflow dispatch** covers GitHub Actions. When the guide separately permits explicitly requested manual Fly deployments, **leave that hold intact and proceed manually**. The direct skill invocation supplies that instruction. Do not require evidence for retiring the hold to run a separately permitted deployment.
 
-For example, TypeOrb's `docs/deployment.md` under **Integration cutover hold** separates manual app releases from held Actions jobs. Keep `.github/integration-cutover-hold.md` in place. Check schema compatibility and all manual release prerequisites. Never infer permission from a skipped job or historical exception. If the repository requires Actions exclusively, follow the matching run and never substitute a manual deploy. Respect freezes on manual releases, required approvals and unresolved safety conditions. Never run migrations, change deployment mode or bypass a failed runner.
+For example, TypeOrb's `docs/deployment.md` under **Integration cutover hold** separates manual app releases from held Actions jobs. Keep `.github/integration-cutover-hold.md` in place. Check schema compatibility and all manual release prerequisites. Never infer permission from a skipped job or historical exception. If the repository requires Actions exclusively, follow the matching run and never substitute a manual deploy. Respect freezes on manual releases, required approvals and unresolved safety conditions. Keep the deployment mode unchanged and never bypass a failed runner.
+
+## Ask once about pending migrations
+
+Before starting or resuming either release path, compare the pinned release's committed migrations with each target's applied history using read-only checks. Count shared databases once. If the schemas are current, continue without asking.
+
+When migrations are pending, ask one short question covering the affected environments unless the user already authorized those migrations in this release.
+
+> This release needs migrations 0064 and 0065 in Development and Production. Can I run them manually and continue the deployment?
+
+A deployment request alone does not authorize migrations. If the repository normally requires a workflow, mention that a manual run would be an exception in the question. Wait for explicit approval of the method and targets. If declined, leave those databases unchanged and stop before deploying incompatible code.
+
+Use the approved migration path. Review the pending SQL for compatibility with the live app, verify the effective database target and apply only the approved migrations in release order. Verify the migration history and affected schema before proceeding to the next database. On interruption, recheck what landed. Ask again only for new scope. Resume the release automatically after verification and report what changed.
 
 ## Run the full release
 
@@ -35,7 +47,7 @@ Run `pnpm app:release:status`. Match `mode: full`, `source`, apps and labels to 
 
 - Same release and unchanged inputs → **run `pnpm app:release:resume`**. This applies even when Production failed after the merge. Let the runner revalidate earlier successes and continue. Keep the full request active across tool waits.
 - No matching journal after bootstrap, a landed repair, changed recorded env contents or an advanced source → verify the new scope and run **`pnpm app:release:full`** afresh. Verify the new tree in Development before promotion. Never resume a single-environment journal as a full run.
-- On quota or billing errors, end hosted attempts and continue local diagnosis. Repeat diagnosis for new evidence. Never loop on an unchanged error. Only report **Blocked** when no authorized fix remains, such as a missing credential, required review, quota, schema change or unresolved conflict. Give the failed stage, verified environments, PR and live image state, attempted repairs and the specific missing action. No migrations, rollback, protection changes or deployment-mode switches.
+- On quota or billing errors, end hosted attempts and continue local diagnosis. Repeat diagnosis for new evidence. Never loop on an unchanged error. Only report **Blocked** when no authorized fix remains, such as a missing credential, required review, quota, declined migration or unresolved conflict. Give the failed stage, verified environments, PR and live image state, attempted repairs and the specific missing action. Do not roll back, change protections or switch deployment modes.
 
 ## Manual releases without the runner
 

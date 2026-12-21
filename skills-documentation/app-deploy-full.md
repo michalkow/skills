@@ -14,13 +14,17 @@ You invoke this skill yourself. One invocation covers the deployments, promotion
 
 ## Prerequisites
 
-Configure the Fly apps, ignored env files, remote branches and authenticated Fly and GitHub CLIs. Allow merge commits. The default chain goes from Development to Production. Staging and Canary join the chain when configured. Canary shares Production data. The local release leaves versions and database schemas unchanged.
+Configure the Fly apps, ignored env files, remote branches and authenticated Fly and GitHub CLIs. Allow merge commits. The default chain goes from Development to Production. Staging and Canary join the chain when configured. Canary shares Production data. The release leaves versions unchanged. Database migrations require separate approval.
 
 ## How recovery works
 
 The runner records each stage across worktrees. After a failure the agent checks `pnpm app:release:status`, fixes the cause and resumes the same full release. If a code fix lands on `main`, the new commit goes through Development again. Required reviews, branch protections and restrictions on manual releases still apply.
 
 ## Common questions
+
+**What if the release needs database migrations?**
+
+The agent checks each database and asks once for permission to run the pending migrations in the affected environments. If you already approved them for this release, it proceeds without asking again. It verifies each schema and continues automatically. If you decline, it stops before deploying incompatible code.
 
 **If Development fails, do I have to tell it to continue?**
 
