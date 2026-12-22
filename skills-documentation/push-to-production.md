@@ -1,6 +1,6 @@
 ## What it does
 
-`push-to-production` versions the current git worktree, lands that on `main`, then promotes `main` to `production`. It runs `changeset version` from the repo's Changesets dev dependency, merges that result onto `main`, and only then opens the release pull request from `main` to `production`. It merges that pull request, watches the GitHub Actions deploy, and asks `fly` whether the production app is actually up. The version commit is on `main` before the release pull request exists. Opening either pull request does not deploy. The merge onto `production` is what starts the deploy, and the run is done when that Action finishes without errors and Fly reports the app **healthy** — or when it can name why that is not true.
+`push-to-production` versions the current git worktree, lands that on `main`, then promotes `main` to `production`. It runs `changeset version` from the repo's Changesets dev dependency, merges that result onto `main`, and only then opens the release pull request from `main` to `production`. It checks the exact candidate locally, merges the verified pull request, watches the GitHub Actions deploy, and asks `fly` whether the production app is actually up. The version commit is on `main` before the release pull request exists. Opening either pull request does not deploy. The merge onto `production` is what starts the deploy, and the run is done when that Action finishes without errors and Fly reports the app **healthy** — or when it can name why that is not true.
 
 ## When to reach for it
 
@@ -23,7 +23,23 @@ You invoke this by typing `/push-to-production` — the [agent](https://michalko
 
 `changeset version` consumes the pending changesets and writes the version bump. That commit lands on `main` first — a push when this worktree is already `main`, otherwise a pull request into `main` that is merged. The release pull request comes after, and its head is `main`. A feature branch never targets `production`.
 
-A **promotion** is that second pull request: `main` → `production`, merged with a merge commit. The promotion check only confirms the source branch. The deploy workflow runs on the push to `production`. The skill watches that run — not the Development deploy a push to `main` may also start — and stops when the run fails. It does not deploy with `fly deploy` or `pnpm app:deploy:production`.
+## What blocks promotion
+
+The release PR must come from this repository's `main` and target `production`.
+The skill records both commit IDs and checks the proposed merge tree against
+`main`. It installs dependencies with the frozen lockfile and runs
+`pnpm run check:release` in a temporary checkout. Each product owns that
+command and documents its local prerequisites. The temporary checkout excludes
+uncommitted edits and ignored deployment files.
+
+A failed or missing check, a release hold or a different merge tree stops
+promotion. Changes to either branch require fresh verification. The merge
+command pins the checked head commit. GitHub may have zero checks on a
+deployment-only PR. Any reported checks still have to pass. Manual merges
+outside the skill bypass this local gate.
+
+The skill watches the app deployment for the production merge commit.
+A skipped deployment reports **No deploy**, even when the workflow succeeded.
 
 `production` already containing `main`, after the version has landed, is not a new release. The skill health-checks what is already running, or finishes watching a deploy that is still in progress.
 
@@ -37,7 +53,7 @@ A machine still `starting` is waited out. `failed`, `crashed`, or a check in `wa
 
 **Does opening the release pull request deploy Production?**
 
-No. The promotion check only verifies the source branch. The deploy starts when that pull request is merged into `production`. Typing the skill is the go-ahead for that merge, and for the earlier merge onto `main`.
+No. The skill verifies the candidate locally. The deploy starts when that pull request is merged into `production`. Typing the skill is the go-ahead for that merge, and for the earlier merge onto `main`.
 
 **Will it release the branch this worktree is on?**
 
@@ -52,6 +68,7 @@ No. The Action can succeed while a machine is still `starting`, a check is `crit
 - You typed `/push-to-production`. It did not fire because you mentioned production in passing.
 - `changeset version` ran, from the installed dev dependency, before either pull request.
 - The version commit is on `main` before the release pull request exists.
+- The exact candidate passed local release checks before merging.
 - The release pull request's head is `main` and its base is `production`, merged with a merge commit.
 - It watched the deploy run for that merge, not the Development deploy a push to `main` may start.
 - A failed Action is reported as **Deploy failed**, with no health check against it.

@@ -1,5 +1,5 @@
 interface:
   display_name: "Push to Production"
-  short_description: "Version, land on main, release to production, verify Fly"
+  short_description: "Check main locally before promoting and verifying Fly"
 policy:
   allow_implicit_invocation: false
