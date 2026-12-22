@@ -25,7 +25,7 @@ You invoke this by typing `/implement-spec` — the agent won't reach for it on 
 
 Everything lands on one branch. This agent works the **frontier** sequentially on a **single checkout**, each ticket built with [tdd](https://michalkow.github.io/skills/tdd). When a ticket lands, the next unblocked ticket starts.
 
-Whether a pull request exists at all is the tracker's call. If your tracker closes work through PRs, or you ask for one, a draft PR opens after the first ticket lands and is marked ready at the end. Otherwise the run stops on the integration branch with every ticket resolved the way your tracker closes work, which works fully offline against a local markdown tracker.
+After review fixes and the final tests, [prove-it](https://michalkow.github.io/skills/prove-it) checks the integrated feature. If your tracker closes work through PRs or you ask for one, the run then opens or updates a draft with that evidence and checks it before marking it ready. Otherwise it reports the evidence locally and resolves tickets through your tracker.
 
 Exploration and fix [subagents](https://michalkow.github.io/skills/dictionary/subagent) talk to the orchestrator through [context pointers](https://michalkow.github.io/skills/dictionary/context-pointer) (the spec, the ticket, shared exploration notes, earlier commits) rather than pasted summaries, which keeps each subagent's prompt small and the orchestrator's window free for the graph.
 

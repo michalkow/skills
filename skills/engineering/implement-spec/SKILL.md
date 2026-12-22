@@ -24,7 +24,7 @@ Always **Single checkout**. Implement the **frontier** sequentially on the integ
 
 2. (optional) Use an **exploration subagent** to conduct any exploration required by the tickets - relevant codebase files or external documentation. Ensure the exploration subagent can save files - it should save its markdown notes in a directory outside the repo, accessible later in the run. This lets later work focus on implementation rather than exploration.
 
-3. Create the integration branch. If the issue tracker closes work through PRs, or the user asks for one, open a draft PR after the first ticket lands on the integration branch (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets.
+3. Create the integration branch. Before changing existing behavior, save the steps and sanitized inputs. Keep baseline evidence outside the checkout. Use a screenshot for layout, a short recording for interactions or actual output for nonvisual work.
 
 4. Land every ticket on the integration branch. This step is done when every ticket has landed.
 
@@ -38,9 +38,10 @@ Always **Single checkout**. Implement the **frontier** sequentially on the integ
 
 8. If this repo uses changeset, call the Skill tool with `changeset-add`.
 
-9. If a draft PR exists, mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch, then call skill tool with `pr`.
+9. Run the project’s final tests after all review fixes. Call the Skill tool with `prove-it` for the integrated change across all tickets. Pass the baseline and test results. Correct failures and repeat the affected checks.
+
+10. Commit all remaining task changes on the integration branch. If the tracker closes work through PRs or the user requested one, push the integration branch. Call the Skill tool with `pr` using the evidence. Create or update a draft PR marked as closing the spec and tickets. Finish pending attachments, check the evidence links and confirm the remote head matches the verified commit before marking it ready. Otherwise resolve the tickets through the tracker and report the branch and evidence locally.
 
 ## Principles
 
-- **Before step 5:** call the Skill tool with `principle-prove-it-works` and check the integration branch on the real artifact, through the project's verification skill if it has one.
 - **Steps 6 and 7:** tell each implementer subagent to call the Skill tool with `principle-fix-root-causes` before fixing a finding.

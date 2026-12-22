@@ -18,8 +18,9 @@ Use this template for writing the PR body:
 
 ## Evidence
 
-- **Before:** <screenshot/output/failing test run>
-  **After:** <screenshot/output/passing test run>
+- **Scenario** — <action or command>
+- **Before** — <observed baseline>
+- **After** — <observed result with media or output>
 
 ## Merge Danger
 
@@ -157,11 +158,11 @@ You may use one of these, you may use several, it is unlikely you will use all o
 
 ### Evidence
 
-Concrete evidence that the change works. Show a before and after.
+Use the evidence returned by `prove-it`. If proof is missing or stale and verification is in scope, call the Skill tool with `prove-it` before writing the body. For a writing-only request, use supplied evidence and flag gaps.
 
-Screenshots are S-tier - when the environment is set up for it and the change is visual.
+Keep the smallest reproducible example per behavior. For new functionality, replace Before and After with Expected and Observed. Include actual output for nonvisual work. Embed matched screenshots for layout or link a short recording for interactions. State what to look for.
 
-Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
+Use only sanitized, reviewer-accessible links. Keep local paths out of the PR. Tell the caller which attachments still need the PR to exist. When media cannot be shared, give steps and results and disclose the gap. Label failed or unverified behavior explicitly.
 
 ### Merge Danger
 

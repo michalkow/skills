@@ -22,7 +22,7 @@ Type `/pr`, or the agent reaches for it automatically whenever it is writing a P
 Three sections, in this order:
 
 - **Summary**: one or more small visuals, each placed next to the short text it supports. Use one, sometimes several, rarely all of them. Keep only the calls, files, props, and boundaries the reviewer needs.
-- **Evidence**: a before and after. A screenshot is the strongest evidence when the change is visual and the [environment](https://michalkow.github.io/skills/dictionary/environment) can take one. Otherwise, use the exact test that failed and now passes, written as pseudocode, or the console output that changed.
+- **Evidence** comes from [prove-it](https://michalkow.github.io/skills/prove-it). Show the action and what changed, or the expected and observed outcome for a new feature. Use screenshots for layout, recordings for interactions and execution output for nonvisual results.
 - **Merge Danger**: whether the change is a **one-way door** or a **two-way door**, and its **blast radius**. A two-way door is cheap to reverse; a one-way door (a destructive migration, a public API removal, a hard-to-reverse decision) is not. Blast radius names what could break if the change is wrong: layout shift, consumers of an API, mobile responsiveness.
 
 The door call is the leading idea. It changes "is this safe to merge?" from a gut feeling into a stated claim the reviewer can disagree with. It also tells them where to spend their [human review](https://michalkow.github.io/skills/dictionary/human-review). Skim a two-way door with a small blast radius, and read a one-way door slowly.
@@ -63,7 +63,7 @@ No. It writes the body at one point in time, and a PR that changes under review 
 
 **My change has no UI. What goes in Evidence?**
 
-Everything except the screenshot. The screenshot is the strongest evidence only when the change is visual. For a migration, a background job or a refactor, the evidence is the exact test that failed before and passes now, or the console output that changed. "Tests are green" on its own is a claim, not a before and after.
+Show the command or request and its result. For a background job or migration, include a read of the resulting state. A green test count alone leaves the reviewer guessing what was checked.
 
 **Can it mark the body as written by an LLM?**
 
@@ -73,7 +73,7 @@ Not by itself. One user's approach is a standing instruction in the repo's agent
 
 - You can tell what the PR changes from the Summary visual alone, before opening the diff.
 - The body has no preamble: it starts at the Summary heading.
-- The Evidence section shows a before and an after, not a claim that tests pass.
+- The Evidence section shows a reproducible action and its observed outcome.
 - Every PR states a door and a blast radius, and the one-way doors are the ones you slow down on.
 
 ## Where it fits
