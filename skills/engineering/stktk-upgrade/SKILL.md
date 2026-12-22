@@ -28,7 +28,7 @@ Keep Node 14.18.2 and whatever `mac.sh` exported in the **same shell** for every
 
 6. **Publish.** Run `npm run publish -- <bump> --force-publish --yes`, with `<bump>` from this invocation. Arguments after `--` reach `lerna publish` in that script: `<bump>` is the version keyword, `--force-publish` includes every package, `--yes` skips lerna's confirm. Needs network. Done when the command exits 0. Non-zero: show the output and stop. Do not run upgrade after a failed publish.
 
-7. **Upgrade.** Run `. ./bin/upgrade.sh`. Needs network. Done when it exits 0. Non-zero: show the output and stop.
+7. **Upgrade.** Run `set --`, then `. ./bin/upgrade.sh`. Needs network. Done when it exits 0. If publish already succeeded and upgrade exits non-zero: show the output. Done with diagnosis when that output names the failing command or error. Then run `set --` and `. ./bin/upgrade.sh` again, leaving the published packages in place. Done when a retry exits 0. Retry still non-zero: show the output and stop.
 
 8. **Report** exactly one of:
 
