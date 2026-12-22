@@ -1,6 +1,6 @@
 ---
 name: push-to-production
-description: Version with the repo's Changesets dev dependency, merge that onto main, then merge a release pull request from main into production, watch the GitHub Actions deploy, and confirm the Fly app is healthy.
+description: Version with Changesets, verify the exact main revision locally before merging to production, watch its deployment and confirm Fly health.
 disable-model-invocation: true
 ---
 
@@ -10,7 +10,7 @@ The release is not done when a pull request opens, or when the GitHub Actions ru
 
 Typing `/push-to-production` is the go-ahead, including the merge onto `main` and the merge into `production`. Do not ask again.
 
-Stay in the current git worktree. Do not check out another branch, create a branch, or add a worktree.
+Keep the caller on the current branch and worktree. The local verification script checks out the pinned candidate in a separate temporary directory and removes it on exit.
 
 The release pull request is from `main` to `production`. Nothing else targets `production`. The version commit lands on `main` before that pull request exists.
 
@@ -30,35 +30,39 @@ The release pull request is from `main` to `production`. Nothing else targets `p
 
    `CI=true` applies the pending changesets without a prompt. The bump is whatever those files say. Done when the command exits 0. Non-zero: show the output and stop. Still waiting on input: stop. Do not open a pull request.
 
-   It changed files: commit those files. Message `Version packages`. A dirty path the command did not change: stop and name it. It changed nothing: no commit. Either way, this step is done before any pull request.
+   If versioning changed manifests, refresh the lockfile with the project package manager (`pnpm install --lockfile-only` for pnpm). Stop on failure. Commit only the versioning changes and their lockfile updates. Message `Version packages`. A dirty path the command did not change: stop and name it. It changed nothing: no commit. Either way, this step is done before any pull request.
 
 4. **Land on main.** The version commit, and the branch it sits on, are on `origin/main` before the release pull request.
 
    On `main`: `git push`. Needs network. Done when `origin/main` is this commit. Non-zero: show the output and stop.
 
-   On any other branch, `HEAD` is already an ancestor of `origin/main`: this step is done. Otherwise `git push -u origin HEAD`. An open pull request into `main`: use it. Else `gh pr create --base main --head <branch> --title "Version packages"`. The body is the version commit's summary. Then `gh pr checks <number> --watch`. No checks reported yet: wait and run it again. That is not a failure. A failure: show the output and stop. Do not merge. Checks passed: `gh pr merge <number> --merge`. Done when it is merged. Non-zero: show the output and stop. Do not squash, rebase, or delete the head branch. Then `git fetch origin main`.
+   On any other branch, `HEAD` is already an ancestor of `origin/main`: this step is done. Otherwise `git push -u origin HEAD`. An open pull request into `main`: use it. Else `gh pr create --base main --head <branch> --title "Version packages"`. The body is the version commit's summary. Inspect the PR checks as described below. Once any reported checks pass, merge with `gh pr merge <number> --merge --match-head-commit <HEAD-sha>`. Stop on failure. Do not squash, rebase or delete the head branch. Then `git fetch origin main`.
 
-   A push or merge to `main` starts the Development deploy. Do not watch that run.
+   Only a merged PR starts Development in merge-triggered repositories. Do not wait for Development as a substitute for local checks.
 
    Done when `git merge-base --is-ancestor HEAD origin/main` (on `main`, `HEAD` is `origin/main`). The release pull request does not exist yet.
 
-5. **Release PR.** Head is `main`. Base is `production`. Read `.github/workflows/promotion.yml` when it exists. Its promotion chain must name `main` as the only head for `production`, from this repository, not a fork. A different required head: stop and name the rule. Do not open the pull request from the worktree's branch.
+5. **Release PR.** Head is `main`. Base is `production`. Read the app deployment workflow and any promotion rules. Stop if they require a different source branch or do not deploy production. Do not open the pull request from the worktree's branch.
 
-   `origin/main` is already an ancestor of `origin/production`: nothing to release. If the latest run of the deploy workflow from step 8 on `production` is `queued` or `in_progress`, `gh run watch` that run. `failure` or `cancelled`: `gh run view <id> --log-failed`, report **Deploy failed**, and stop. `success`, or no run in progress: step 9. **Healthy** → report **Already promoted**. Otherwise report **Unhealthy**. This step is done. Do not open a pull request.
+   `origin/main` is already an ancestor of `origin/production`: nothing to release. Match the deployment of the current production commit as in step 8. If it is `queued` or `in_progress`, `gh run watch` that run. `failure` or `cancelled`: `gh run view <id> --log-failed`, report **Deploy failed**, and stop. For a completed run verify the actual deploy job as in step 8 before step 9. With no matching run, report **No deploy**. **Healthy** → report **Already promoted**. Otherwise report **Unhealthy**. This step is done. Do not open a pull request.
 
    Otherwise, an open pull request from `main` into `production`: use it. Else `gh pr create --base production --head main --title "Release main to production"`. The body is the version this run committed, then `git log --oneline origin/production..origin/main`. Done when the pull request URL exists.
 
-6. **Checks.** `gh pr checks <number> --watch` on the release pull request. Needs network. No checks reported yet: wait and run it again. That is not a failure. Done when every check passes. A failure: show the output and stop. Do not merge.
+6. **Verify locally before promotion.** Read the open PR with `gh pr view <number> --json state,isDraft,isCrossRepository,headRefName,headRefOid,baseRefName,baseRefOid,statusCheckRollup`. Require a ready, same-repository PR from `main` to `production`. Record the full head and base SHAs.
 
-7. **Merge.** `gh pr merge <number> --merge` on the release pull request. Needs network. Done when it is merged. Non-zero: show the output and stop. Do not squash, rebase, or delete `main`. The merge commit on `production` is what starts the deploy.
+   From the product root, run `bash "<skill-directory>/check-release.sh" "<headRefOid>" "<baseRefOid>"` using the helper beside this SKILL.md. It checks both remote refs and the prospective merge tree, rejects a cutover hold, installs frozen dependencies in a disposable checkout, runs the repository's `pnpm run check:release`, and checks the refs again. Use the project's documented local prerequisites. Never use hosted data or deployment secrets for tests.
 
-8. **Deploy.** The workflow file is the one under `.github/workflows/` that runs on `push` to `production` and deploys the app (here, `deploy-app.yml`, name `Deploy app`). Not the promotion check, and not the Development deploy a push to `main` may have started.
+   A missing script, failed install, skipped or failed suite, dirty tracked result, changed ref, conflicting merge or any nonzero exit means **Stopped**. Report the failing command and relevant output. Never substitute a GitHub result for this step. If a revision changes, repeat the complete verification on the new pair before merging.
 
-   After a merge, the SHA is `gh pr view <number> --json mergeCommit --jq .mergeCommit.oid`. Poll `gh run list --commit <sha> --workflow <file> --json databaseId,status,conclusion,url,name` until that run exists. Actions can lag a couple of minutes. A newer push queues behind an in-progress deploy; watch the run for this SHA.
+   **PR checks for both merges.** A successful PR query with an empty `statusCheckRollup` is normal in deploy-only repositories. Continue without polling for nonexistent jobs. Wait for any checks that do exist to finish and require success. Stop on query errors, failed checks or unmet merge requirements. Never bypass repository rules.
 
-   No run: read that workflow's `paths` filter. The merge touched none of them: report **No deploy** and stop. The paths match, or there is no filter, and the run never appeared: show `gh run list --branch production --limit 5` and stop.
+7. **Merge.** Immediately re-read the PR fields from step 6. Require the same repository, branches and verified pair of SHAs, a ready open PR and successful reported checks. Merge only with `gh pr merge <number> --merge --match-head-commit <verified-head-sha>`. Stop if it fails or the PR did not merge. Never force, squash, rebase or delete `main`.
 
-   `gh run watch <id> --exit-status`. Needs network. Deploys take minutes. Done when the conclusion is `success`. `failure` or `cancelled`: `gh run view <id> --log-failed`, then stop. Do not health-check a failed deploy. Do not rerun, roll back, or deploy with `fly deploy` or `pnpm app:deploy:production`.
+8. **Deploy.** Read the production merge SHA with `gh pr view <number> --json mergeCommit --jq .mergeCommit.oid`. Find the app deployment workflow for that merge, usually `deploy-app.yml`. It may run on a closed, merged PR or a production push. Match the exact merge SHA. Ignore other releases, Development and landing runs.
+
+   Use `gh run list --workflow <file> --limit 50 --json databaseId,status,conclusion,url,displayTitle,event,headSha`. For merged-PR triggers require event `pull_request` and the exact run title `Deploy production at <merge-sha>`. For push triggers match `headSha` to the merge SHA. Allow up to five minutes for the run to appear. If absent, report **No deploy** with the merge SHA and relevant trigger filters. Watch the matching run with `gh run watch <id> --exit-status`. On failure or cancellation, inspect `gh run view <id> --log-failed`, report **Deploy failed** and stop. Never rerun or deploy manually.
+
+   Inspect `gh run view <id> --json jobs` and require that the actual app deployment job ran successfully. A held or skipped deployment means **No deploy**, even if the workflow is green. Only then verify Fly.
 
 9. **Health check.** Use `fly` against the config from step 1 (`-c` that file, or `-a` from its `app` field). Unfamiliar flag → `fly <cmd> --help`, never invent one. Run:
 
@@ -78,7 +82,7 @@ The release pull request is from `main` to `production`. Nothing else targets `p
 
    - **Released** — version, pull request into `main` if there was one, release pull request URL, merge SHA, workflow run URL, app name, hostname, machine count, check summary.
    - **Already promoted** — `production` already contained `main`, plus the health summary.
-   - **No deploy** — merge SHA, and that the workflow did not start.
+   - **No deploy** — merge SHA, and why deployment was skipped or absent.
    - **Deploy failed** — run URL and the failed log excerpt.
    - **Unhealthy** — which machines or checks failed, plus the log excerpt.
    - **Stopped** — which step, and the output.
