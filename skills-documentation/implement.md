@@ -39,7 +39,7 @@ A run is five beats, in order:
 2. Drive [tdd](https://michalkow.github.io/skills/tdd) at public seams, one red-green slice at a time.
 3. Typecheck often, run single test files as it goes.
 4. Run the full test suite once, at the end.
-5. Run [code-review](https://michalkow.github.io/skills/code-review), then commit to the current branch.
+5. Run [code-review](https://michalkow.github.io/skills/code-review), then verify the final change with [prove-it](https://michalkow.github.io/skills/prove-it) and commit to the current branch.
 
 One run covers one ticket. The tickets [to-tickets](https://michalkow.github.io/skills/to-tickets) produces are tracer-bullet vertical slices sized to fit a single fresh [context window](https://michalkow.github.io/skills/dictionary/context-window), so the intended rhythm is: clear context, implement one ticket, commit, clear again. Each ticket is self-contained, which is what makes the previous ticket's context disposable.
 

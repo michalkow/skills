@@ -27,11 +27,11 @@ If the tickets came from [to-tickets](https://michalkow.github.io/skills/to-tick
 
 The build is `implement`. The extra step is that the run **opens** a pull request instead of leaving the commit sitting on the branch.
 
-[pr](https://michalkow.github.io/skills/pr) is a format, not a workflow: it does not push, and it does not open anything. `implement-pr` is the workflow that calls it. The body it writes is the same three-part shape — Summary as the smallest visual, Evidence as a before and after, Merge Danger as a one-way or two-way door plus blast radius. You do not type `/pr` afterwards; this skill already did.
+After testing and review fixes, [prove-it](https://michalkow.github.io/skills/prove-it) checks the final change. It demonstrates a new feature against its expected outcome or compares existing behavior before and after the change. [pr](https://michalkow.github.io/skills/pr) puts that evidence between the summary and the merge risk assessment.
 
 Required release metadata is created before the final commit and push. After a nested skill returns, the parent workflow resumes and includes its task-related outputs, even when the nested skill leaves them uncommitted. Documentation, generated artifacts, and review fixes belong in that same delivery; unrelated pre-existing changes are preserved.
 
-The run creates or updates a draft PR, verifies its remote head against local `HEAD`, checks its diff and remaining task-related changes, then marks it ready. An existing PR alone is not the completion criterion.
+The run creates or updates a draft PR, verifies its remote head against local `HEAD`, checks its diff and remaining task-related changes, confirms the evidence links work, then marks it ready. An existing PR alone is not the completion criterion.
 
 ## Common questions
 

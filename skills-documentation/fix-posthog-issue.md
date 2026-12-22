@@ -85,6 +85,8 @@ The environment comes from the first signal that answers. The app may have added
 
 Only a production error can be severe: a core flow broken, data lost or corrupted, security, auth, or payment logic failing, or an error still reaching many users. Thin evidence means not severe.
 
+After tests and review fixes, [prove-it](https://michalkow.github.io/skills/prove-it) checks the fix locally with sanitized data. A backport gets its own check against its own base before its PR opens.
+
 A severe hotfix merges only when the repo accepts `hotfix/*` branches into `production`, CI is green, code-review left nothing open, the regression test went red before the fix and green after, and the change is a two-way door (no migration, no schema change, nothing hard to roll back). After the merge, the agent watches the deploy and checks Fly health. It never rolls back or redeploys.
 
 ## Common questions
