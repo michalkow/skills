@@ -31,6 +31,8 @@ Ask every gap in one round. Number each question and give your recommended answe
 ➡️ <your recommended answer>
 ```
 
+Word each question so "yes" accepts your recommended answer.
+
 Zero questions is a valid round: the brief was already specific and consistent. If an answer opens a new gap that would change the outcome, one further round is allowed. Then stop.
 
 Close by restating the change in a few sentences, in their words. Continue into the work only when the request you are clarifying already asked for it and the round is answered. Otherwise stop on the restatement.
