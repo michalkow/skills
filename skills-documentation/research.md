@@ -13,6 +13,7 @@ Reach for it when the next step is *finding something out* from outside the work
 | What you need | Reach for |
 | --- | --- |
 | An external fact a decision is waiting on | `research` |
+| How other projects and competitors handle a proposed feature | [research-feature](https://michalkow.github.io/skills/research-feature) |
 | Three models searching the same topic, then one synthesis in `docs/` | [research-council](https://michalkow.github.io/skills/research-council) |
 | A decision made *with* you, by interview | [grilling](https://michalkow.github.io/skills/grilling) |
 | A durable architecture decision, written into `GLOSSARY.md` and ADRs | [grill-with-docs](https://michalkow.github.io/skills/grill-with-docs) |

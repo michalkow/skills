@@ -41,6 +41,8 @@ nav:
           - m5kdev-setup-documentation: m5kdev-setup-documentation.md
           - prototype: prototype.md
           - diagnosing-bugs: diagnosing-bugs.md
+          - analyze-video: analyze-video.md
+          - research-feature: research-feature.md
           - research: research.md
           - tdd: tdd.md
           - domain-modeling: domain-modeling.md

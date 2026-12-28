@@ -1,0 +1,3 @@
+interface:
+  display_name: "Analyze Video"
+  short_description: "Turn recorded app feedback into a plan with timestamps"
