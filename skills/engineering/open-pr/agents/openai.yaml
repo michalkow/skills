@@ -1,0 +1,3 @@
+interface:
+  display_name: "Open PR"
+  short_description: "Publish verified work to a new or existing pull request"

@@ -39,9 +39,12 @@ client.
 - Register every new table in `apps/server/src/schema.ts` with a plain
   re-export: `export { posts } from "./modules/posts/posts.db";`. The schema
   file is maintained by hand — there is no generation step.
-- After changing tables, run `pnpm drizzle:generate` (creates a migration in
-  `drizzle-postgresql/`) and `pnpm drizzle:migrate` (applies it). Never write migration
-  SQL by hand and never edit files under migration `meta/` directories.
+- Before generating or applying migrations, check root and package instructions,
+  the migration guide and scripts for ownership, authorized targets and rename
+  rules. If generation belongs to the user, provide the project command and wait.
+  Otherwise use permitted project scripts only on the verified target. A schema
+  edit or PR request never grants Production access. Never hand-write migration
+  SQL or edit migration metadata here.
 
 ## File Location
 

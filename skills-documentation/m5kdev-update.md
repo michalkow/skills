@@ -2,7 +2,7 @@
 
 `m5kdev-update` brings an enrolled app forward to `m5kdev@latest`. A version named in the same message is the target instead.
 
-The run is done when the migration guides in that jump are applied. `pnpm dlx create-m5kdev@<version> update` exiting 0 reconciles the managed template; the guides still in the jump are the rest of the work.
+The run finishes after installation, restoration of customizations, migration guides and verification. `pnpm dlx create-m5kdev@<version> update` exiting 0 reconciles the managed template; the guides still in the jump are the rest of the work.
 
 ## When to reach for it
 
@@ -24,7 +24,7 @@ The working directory is an enrolled consumer app: `.m5kdev.json` at the root, N
 
 The **jump** is the range after `template.version` in `.m5kdev.json`, through the target. A guide belongs to it when `migration.target_version` falls in that range. The CLI applies the migrations it has registered. Everything else stays in the guides, in the order `docs/packages/cli.md` lists.
 
-A clean git worktree is required before the write. A dirty tree stops the run.
+A new template write requires a clean worktree. Recovery distinguishes the updater’s own writes from unrelated user work.
 
 ## Conflicts
 
@@ -33,6 +33,10 @@ The CLI writes only a conflict-free plan, so a dry run that reports conflicts no
 On the default branch it first creates `m5kdev-update-<target>`, then commits the resolutions so the write sees a clean tree, and reruns the dry run until it is clean. It stops on a symlink, an invalid rename, an unloadable historical template, or a path still conflicting after two passes. `.m5kdev.json` is never hand-edited, and `init --force` is never used to dodge a conflict.
 
 ## Common questions
+
+**The CLI changed the version and then failed. Should I run the update again?**
+
+Ask the agent to resume in the same worktree. It checks the original version jump and saved progress, repairs recoverable installation or local configuration problems and resumes the unfinished steps. It verifies the applied state before attempting another write. If a prerequisite remains missing, the report gives the precise resume point.
 
 **Does it always install latest?**
 
@@ -44,13 +48,13 @@ Only to carry the template change into them. Each conflict and the resolution ta
 
 **Does a successful `update` mean the app is migrated?**
 
-The CLI can exit 0 after reconciling templates while a guide in the jump is still unapplied. **Updated** means those guides were applied, or skipped for the reason the guide itself gives.
+The CLI can exit 0 after reconciling templates while a guide in the jump is still unapplied. **Updated** requires accounting for every guide, restoring customizations and passing verification.
 
 ## It's working if
 
 - You typed `/m5kdev-update`. It did not fire because an app mentioned m5kdev.
 - A named version is the target; otherwise the target is the resolved `create-m5kdev` latest.
-- A dirty worktree stops before anything is written.
+- A fresh write preserves unrelated changes. An interrupted write resumes without applying the template twice.
 - Dry-run conflicts are resolved and committed on a branch, and the dry run reruns clean before the write.
 - **Updated** names the jump and which guides were applied.
 

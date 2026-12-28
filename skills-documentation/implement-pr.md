@@ -29,7 +29,7 @@ The build is `implement`. The extra step is that the run **opens** a pull reques
 
 After testing and review fixes, [prove-it](https://michalkow.github.io/skills/prove-it) checks the final change. It demonstrates a new feature against its expected outcome or compares existing behavior before and after the change. [pr](https://michalkow.github.io/skills/pr) puts that evidence between the summary and the merge risk assessment.
 
-Required release metadata is created before the final commit and push. After a nested skill returns, the parent workflow resumes and includes its task-related outputs, even when the nested skill leaves them uncommitted. Documentation, generated artifacts, and review fixes belong in that same delivery; unrelated pre-existing changes are preserved.
+[open-pr](https://michalkow.github.io/skills/open-pr) checks the existing branch and PR, prepares or reuses required release metadata and verifies the published diff. After a nested skill returns, the parent workflow resumes and includes its task-related outputs, even when the nested skill leaves them uncommitted. Documentation, generated artifacts, and review fixes belong in that same delivery; unrelated pre-existing changes are preserved.
 
 The run creates or updates a draft PR, verifies its remote head against local `HEAD`, checks its diff and remaining task-related changes, confirms the evidence links work, then marks it ready. An existing PR alone is not the completion criterion.
 
@@ -41,7 +41,7 @@ The build is the same. `implement` ends at a commit on the current branch. `impl
 
 **Does this open the PR, or does `/pr`?**
 
-This skill opens it. `/pr` only shapes the body. After `/implement` you still have to ask for a PR (and the agent will reach for `/pr` when it writes the body). After `/implement-pr` the PR is already open.
+This workflow uses `/open-pr` to publish. `/pr` only shapes the body. After `/implement` you still have to ask for a PR (and the agent will reach for `/pr` when it writes the body). After `/implement-pr` the PR is already open.
 
 **What if I am on `main`?**
 

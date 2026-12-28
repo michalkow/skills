@@ -1,6 +1,6 @@
 ## What it does
 
-`asking-with-docs` checks a change you can already describe against the repo, and asks only where that check fails. It runs the same short pass as [asking](https://michalkow.github.io/skills/asking): one round of **gaps**, then a restatement of the outcome. The pass is done on that restatement. It records what settled, and it does not go on to build the change.
+`asking-with-docs` checks a change you can already describe against the repo, and asks only where that check fails. It runs the same short pass as [asking](https://michalkow.github.io/skills/asking): one round of **gaps**, then a restatement of the outcome. It records what settled and stops by default. Name a next action in your original request to continue after alignment.
 
 It is **[stateful](https://michalkow.github.io/skills/dictionary/stateful)** in a narrow way. A term that actually gets resolved lands in `GLOSSARY.md`. A decision that is hard to reverse, surprising without context, and a real trade-off lands as an ADR. A round that only confirms the request writes nothing. The files are a record of what settled, and the [session](https://michalkow.github.io/skills/dictionary/session) does not go hunting for vocabulary to coin.
 
@@ -50,18 +50,18 @@ Nothing qualified. Confirming a change that uses words the repo already has, and
 
 The writing half opened a second interview. This pass records what the round settled and skips the scenario stress-test. Tell it to drop the hypotheticals and restate the change.
 
-**It started writing the feature.**
+**Can I ask it to build after the questions?**
 
-This pass ends on the restatement. Building is a later skill you type yourself — [to-spec](https://michalkow.github.io/skills/to-spec) or [implement](https://michalkow.github.io/skills/implement). If it continued, tell it the pass is done.
+Yes. Try `/asking-with-docs then /implement-pr` for one change, or `/asking-with-docs then /spec-to-feature` for a spec and linked tickets through implementation. Accepting answers alone never requests a build.
 
 ## It's working if
 
 - The questions, if any, cite a doc, a glossary term, an ADR, or the code.
 - You are not walked through a design you already had in mind.
 - `GLOSSARY.md` and `docs/adr/` change only for something the round actually resolved.
-- A session that merely confirmed the request leaves the repo untouched.
-- It closes by restating the change in a few sentences, and stops.
-- Product code is untouched. The only files that may have moved are `GLOSSARY.md` and `docs/adr/`.
+- An alignment-only session that merely confirmed the request leaves the repo untouched.
+- It restates the change before any next step.
+- It continues only into work you requested, without repeating the interview.
 
 ## Where it fits
 

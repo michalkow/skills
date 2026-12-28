@@ -1,5 +1,5 @@
 interface:
   display_name: "Asking with Docs"
-  short_description: "Check a change against the repo, ask only the gaps, then stop"
+  short_description: "Align on a change and follow an explicit next step"
 policy:
   allow_implicit_invocation: false

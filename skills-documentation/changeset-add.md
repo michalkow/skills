@@ -1,6 +1,6 @@
 ## What it does
 
-`changeset-add` writes **one pending Changeset** for release-worthy behaviour in the named scope. It does not version packages, does not edit CHANGELOG.md, and does not commit. The run is done when `.changeset/<id>.md` exists — or when it can name why nothing should be recorded.
+`changeset-add` uses [prepare-changeset](https://michalkow.github.io/skills/prepare-changeset) to write or reuse pending release notes under the project’s rules. It leaves them uncommitted.
 
 The bump is patch unless you name `minor` or `major`. The scope is this [session](https://michalkow.github.io/skills/dictionary/session) unless you name a git range. Both can appear together. `changeset version` is later. [push-to-production](https://michalkow.github.io/skills/push-to-production) runs it and ships. This skill does not. That command combines every pending file into one release and takes the highest bump.
 
@@ -12,8 +12,7 @@ You invoke this by typing `/changeset-add` — the [agent](https://michalkow.git
 | --- | --- |
 | This thread (or a named range) changed something a package consumer would notice | `/changeset-add` |
 | You want a minor or major instead of patch | `/changeset-add` and name the bump |
-| The code is not the code you want recorded | [implement](https://michalkow.github.io/skills/implement) / [tdd](https://michalkow.github.io/skills/tdd) first |
-| The work should go up as a PR that carries the pending file | Type this first, then [implement-pr](https://michalkow.github.io/skills/implement-pr) or [fix-pr](https://michalkow.github.io/skills/fix-pr) |
+| The existing work should go up as a PR | [open-pr](https://michalkow.github.io/skills/open-pr) prepares the entry during publication |
 | You want CHANGELOG.md updated and versions bumped | [push-to-production](https://michalkow.github.io/skills/push-to-production) |
 
 ## Prerequisites
@@ -24,7 +23,7 @@ The repo must already use Changesets: `.changeset/config.json` exists. The [skil
 
 The leading idea is **pending**. Each file in `.changeset/` is a claim about one consumer-facing behaviour. Version later folds those claims into a release; this skill only adds a claim, or refuses to.
 
-A change is release-worthy when a consumer of a versioned package would notice it. Internal-only work, an empty scope, or a package `.changeset/config.json` ignores is a stop, not a file. A sentence that already sits in another pending file is dropped, and that file is named. A behaviour the scope reverted is deleted from `.changeset/` when the match is clear, and left alone when it is not.
+The agent checks existing entries before writing. It records consumer-facing changes to versioned packages and follows local rules for empty entries on internal PRs. When a change reverts a pending note, the agent removes only a clearly matched note owned by the task.
 
 ## Common questions
 
@@ -43,9 +42,9 @@ The files the agent changed in this session, plus edits you clearly made as part
 ## It's working if
 
 - You typed `/changeset-add`. It did not fire because you mentioned a changelog in passing.
-- A `.changeset/<three-words>.md` exists, uncommitted, with the bump and packages you named.
+- The report names each pending file and its intended packages, or explains why no entry applies.
 - CHANGELOG.md was not edited.
-- Internal-only work, an ignored package, or behaviour already in a pending file was reported as a stop, not a second file.
+- Repeating the request for unchanged work creates no duplicate file.
 
 ## Where it fits
 

@@ -27,11 +27,15 @@ The extra step, the same one [implement-pr](https://michalkow.github.io/skills/i
 
 After testing and review fixes, [prove-it](https://michalkow.github.io/skills/prove-it) checks the final change. It repeats the original failure on the patched build and compares the results. [pr](https://michalkow.github.io/skills/pr) puts that evidence between the summary and the merge risk assessment.
 
-Required release metadata is created before the final commit and push. After a nested skill returns, the parent workflow resumes and includes its task-related outputs, even when the nested skill leaves them uncommitted. Documentation, generated artifacts, and review fixes belong in that same delivery; unrelated pre-existing changes are preserved.
+[open-pr](https://michalkow.github.io/skills/open-pr) checks the existing branch and PR, prepares or reuses required release metadata and verifies the published diff. After a nested skill returns, the parent workflow resumes and includes its task-related outputs, even when the nested skill leaves them uncommitted. Documentation, generated artifacts, and review fixes belong in that same delivery; unrelated pre-existing changes are preserved.
 
 The run creates or updates a draft PR, verifies its remote head against local `HEAD`, checks its diff and remaining task-related changes, confirms the evidence links work, then marks it ready. An existing PR alone is not the completion criterion.
 
 ## Common questions
+
+**Does a repair require PostHog?**
+
+No. When trace access is available and the error would benefit from live evidence, [investigate-traces](https://michalkow.github.io/skills/investigate-traces) can narrow the failure. Local diagnosis continues if the project is ambiguous or the data is missing.
 
 **How is this different from `/implement-pr`?**
 
@@ -43,7 +47,7 @@ The run creates or updates a draft PR, verifies its remote head against local `H
 
 **Does this open the PR, or does `/pr`?**
 
-This skill opens it. `/pr` only shapes the body.
+This workflow uses `/open-pr` to publish. `/pr` only shapes the body.
 
 **What if I am on `main`?**
 

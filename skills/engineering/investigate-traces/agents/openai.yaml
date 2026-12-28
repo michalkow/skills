@@ -1,0 +1,3 @@
+interface:
+  display_name: "Investigate Traces"
+  short_description: "Diagnose errors and latency in live PostHog traces"
