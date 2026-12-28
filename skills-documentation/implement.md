@@ -65,7 +65,7 @@ Not this skill. It commits straight to the current branch. For the same build pl
 
 **`code-review` says it cannot see my changes.**
 
-`code-review` reviews `git diff <fixed-point>...HEAD`, which excludes staged and working-tree changes. `implement` runs it before committing, so unless an interim commit already exists there is nothing in that diff to review. Multiple people have reported this and it is unfixed on both sides. Commit first, then review against the point you branched from.
+The local review receives the starting revision and initial dirty state. It includes task edits and new files before committing. If a change appears missing, check that the reviewer received the local snapshot and the intended scope.
 
 Separately, some people deliberately do not want the review inside the run at all, because an agent reviewing the code it just wrote is biased toward its own solution. Running [code-review](https://michalkow.github.io/skills/code-review) in a fresh session against a fixed point is a legitimate alternative, and is the same reason that skill runs its two axes in separate sub-agents.
 

@@ -19,7 +19,7 @@ A fill of NULLs this migration introduced is not an overwrite.
 
 ## Irreversible — show the proposed SQL and wait
 
-A statement the **fix** would add, not whatever generate already emitted:
+Review irreversible statements in generated SQL and in proposed repairs before applying either.
 
 - `DROP TABLE`, `DROP COLUMN`, `DROP TYPE`, `DROP CASCADE`
 - `TRUNCATE` / `DELETE` (including deleting duplicates to make a unique constraint pass)

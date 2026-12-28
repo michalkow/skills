@@ -47,6 +47,9 @@ nav:
           - codebase-design: codebase-design.md
           - code-review: code-review.md
           - prove-it: prove-it.md
+          - investigate-traces: investigate-traces.md
+          - prepare-changeset: prepare-changeset.md
+          - open-pr: open-pr.md
           - pr: pr.md
           - resolving-merge-conflicts: resolving-merge-conflicts.md
           - wizard: wizard.md

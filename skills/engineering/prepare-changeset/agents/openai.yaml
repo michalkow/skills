@@ -1,0 +1,3 @@
+interface:
+  display_name: "Prepare Changeset"
+  short_description: "Reconcile pending release notes with project policy"

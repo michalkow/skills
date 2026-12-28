@@ -1,30 +1,20 @@
 ---
 name: drizzle-migrate
-description: Generate and apply Drizzle migrations, patching the SQL on failure unless the patch is hard to roll back.
+description: Generate and apply Drizzle migrations using the repository's permitted workflow and verified database target.
 disable-model-invocation: true
 ---
 
 # Drizzle Migrate
 
-Generate then migrate. When migrate fails, the **SQL** is the patch — not the schema, not a one-off against the database. An **irreversible** statement the fix would add waits.
+## Check policy before writing
 
-Typing `/drizzle-migrate` is the go-ahead for generate + migrate. Do not ask again. The second gate is only for irreversible SQL the fix introduces.
+Read the applicable root and package instructions, referenced migration guide, package scripts and Drizzle config. Resolve who may generate, who may apply, which environments are allowed and whether SQL edits or rename decisions are permitted. Follow project restrictions throughout, including recovery. When generation belongs to the user and a file is needed, give the exact local command and wait for their result before continuing. Never generate on their behalf.
+
+Use the documented workspace scripts, normally `drizzle:generate` and `drizzle:migrate` in the server package. Prefer an explicit project alias when prescribed. Verify the actual database and environment behind the selected scripts without printing secrets. A direct request covers permitted generation and migration for the intended target. Never infer Production consent from a default configuration or a PR request. Require explicit authorization for Production or a shared Production database. Resolve ambiguity before running migration commands. Stop with the missing prerequisite if an allowed script or target cannot be established. Never override connection settings to bypass policy.
 
 ## Steps
 
-1. **Preconditions.** Find the package that defines both `drizzle:generate` and `drizzle:migrate`. Prefer `apps/server`. If that package lacks them, the unique workspace package that has both. Read those scripts — they are the commands; do not substitute `drizzle-kit push`, a raw `drizzle-kit` invocation, or `psql`. Done when both scripts exist. Missing: stop and name which.
-
-2. **Generate.** From the repo root run `pnpm --filter <package-name-or-path> drizzle:generate`. From the package directory, `pnpm drizzle:generate` is the same. A rename prompt is intent: same entity renamed in the schema → yes; unrelated drop+add → no. Done when the command exits 0, including "no schema changes". Non-zero: show the output and stop. Do not migrate a failed generate. Do not invent a migration file to skip generate.
-
-3. **Migrate.** Same package, `pnpm drizzle:migrate` (or the `--filter` form). Needs the database the scripts already point at — do not pass or invent `DATABASE_URL`. Done when the command exits 0.
-
-4. **On migrate failure.** Connection, auth, missing env, or a config error is not a SQL patch: show the output and stop. A SQL error: patch only the unapplied `.sql` migrate just failed on so it still reaches the schema's desired state, then re-run **migrate only**. Consult [sql-fixes.md](sql-fixes.md). Do not re-generate after a SQL patch. Do not edit schema to match a bad migration. Do not edit already-applied SQL. Do not apply SQL with `psql` / a GUI / `drizzle-kit push`.
-
-   If the patch would add an **irreversible** statement, show the current SQL, the proposed SQL, and which statements are irreversible — then wait. Apply only after a go-ahead.
-
-5. **Report** exactly one of:
-
-   - **Applied** — which migration files landed (or that none were pending).
-   - **Generate failed** — the command's output.
-   - **Migrate failed** — the SQL error, and either the patch that was retried or why it stopped.
-   - **Waiting on irreversible** — the proposed SQL and the irreversible statements.
+1. **Generate.** Run the allowed generator once when needed. For a rename prompt follow the project's decision rule. Ask when required or intent is unclear, explaining the data consequences. On failure stop before applying. Inspect generated changes and all pending migrations for the selected target, even when generation reports no schema changes. Get approval for unapproved destructive or irreversible operations before executing them.
+2. **Apply.** Reconfirm the script and target, then run the allowed migration command. Verify migration status with the project's checks. Never substitute raw SQL, a schema push or a different database.
+3. **Recover.** For connection, credentials or config errors, diagnose the prerequisite without editing SQL. For SQL errors, check applied history and partial execution first. Never edit applied or shared history, snapshots or journal entries. When SQL edits are forbidden, follow the documented recovery workflow or report the blocker. Only when policy allows edits and the failed migration is confirmed wholly unapplied and private, consult [sql-fixes.md](sql-fixes.md). Review the proposed change, get approval for irreversible steps and retry migration only after a concrete repair. Stop on repeat failure.
+4. **Report.** Give the verified environment, files generated and applied, verification result and any pending work. For a blocker identify the precise policy, missing permission or sanitized error and the next safe step.

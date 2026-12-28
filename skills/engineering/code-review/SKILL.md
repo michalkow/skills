@@ -1,35 +1,25 @@
 ---
 name: code-review
-description: Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes — Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to "review since X".
+description: Review a PR, branch, revision range or local changes against repository standards and the originating brief. Use for code review, including uncommitted implementation work.
 ---
 
-Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
-
-- **Standards** — does the code conform to this repo's documented coding standards?
-- **Spec** — does the code faithfully implement the originating issue / spec?
-
-Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings.
-
-The issue tracker should have been provided to you. If `docs/agents/issue-tracker.md` is missing, tell the user to run `/setup-michalkow-skills`.
+Review one snapshot along two independent axes. **Standards** checks repository conventions. **Spec** checks the requested behavior. Keep the review read-only.
 
 ## Process
 
-### 1. Pin the fixed point
+### 1. Pin the scope
 
-Whatever the user said is the fixed point — a commit SHA, branch name, tag, `main`, `HEAD~5`, etc. If they didn't specify one, ask for it.
+Honor the requested scope and base. Otherwise infer them from the caller or checkout. Ask only when plausible choices would change what gets reviewed.
 
-Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`.
+- **Existing PR or committed range.** Pin the actual base and head SHAs. For a PR or branch, use `git diff <base>...<head>` and `git log <base>..<head> --oneline`. Respect an explicitly supplied range. Exclude unrelated checkout edits.
+- **Local implementation.** Use the caller's starting SHA and initial dirty state, or HEAD for uncommitted work alone. If the start is unknown and task commits exist, use the branch scope below or resolve the base first. Include task commits since the start. Inspect `git status --short --untracked-files=all`, `git diff --cached` and `git diff`. Compare the working tree to the pinned start with `git diff <start> -- <task paths>` and read relevant untracked files separately. Compare mixed files against the saved pre-task contents, excluding unrelated hunks. Include staged work even when later edits mask it. Never stage or commit just to run review.
+- **Branch with local task edits.** Combine its committed range and the selected local changes above, checking their net effect from the merge base. Use the actual target branch or the repository default when unambiguous.
 
-Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here — not inside two parallel sub-agents.
+Resolve refs and check the complete selection before dispatch. If empty, say what was checked. Give both reviewers the same scope, commit list and snapshot. Reviewers in another checkout need a reachable commit or the complete sanitized task patch including new files. Do not send secrets. If files change during review, recheck affected changes before reporting.
 
 ### 2. Identify the spec source
 
-Look for the originating spec, in this order:
-
-1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.) — fetch via the workflow in `docs/agents/issue-tracker.md`.
-2. A path the user passed as an argument.
-3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
-4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
+Use the caller's brief, supplied spec or tickets first. Otherwise follow linked issues or a matching repo spec. Consult the local tracker guide only when needed. A concrete user request is a valid spec. If none is available, report the missing coverage and run Standards alone unless the user specifically requires a spec comparison.
 
 ### 3. Identify the standards sources
 
@@ -66,25 +56,27 @@ The baseline also carries these **principle checks**, bound by the same two rule
 - **One-Caller Layer** — a wrapper, adapter, or layer with one caller or one implementation, or module state where a local would do; the sharper form of Middle Man. → inline it, shrink the scope (`principle-minimize-reader-load`).
 - **Unsafe Rerun** — a new script, job, migration, or setup step that breaks when run twice or after a crash halfway. → derive each step from the current state (`principle-make-operations-idempotent`).
 
-### 4. Spawn both sub-agents in parallel
+### 4. Run independent reviews in parallel
+
+Use one read-only sub-agent per available axis. Tell both to review directly without invoking this workflow again or spawning further agents. If delegation is unavailable, perform separate passes on the same snapshot and disclose that limitation.
 
 **Standards sub-agent prompt** — include:
 
-- The full diff command and commit list.
+- The pinned scope, snapshot and commit list from step 1.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full — the sub-agent has no other access to it.
 - The brief: "Report — per file/hunk where relevant — (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. A principle check names a skill: call the Skill tool with it to confirm a borderline finding before reporting it. Distinguish hard violations from judgement calls — documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
 
 **Spec sub-agent prompt** — include:
 
-- The diff command and commit list.
-- The path or fetched contents of the spec.
+- The same pinned scope, snapshot and commit list.
+- The brief or the path or fetched contents of the spec.
 - The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
 ### 5. Aggregate
 
-Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings — the two axes are deliberately separate (see _Why two axes_).
+Separate actionable defects and hard violations from optional suggestions within each axis. Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings — the two axes are deliberately separate (see _Why two axes_).
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes — that's the reranking the separation exists to prevent.
 

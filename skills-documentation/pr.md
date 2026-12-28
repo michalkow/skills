@@ -11,6 +11,7 @@ Type `/pr`, or the agent reaches for it automatically whenever it is writing a P
 | Your situation | Reach for |
 | --- | --- |
 | A branch is ready and needs a body a reviewer can scan | `pr` |
+| Existing work should be published or an open PR updated | [open-pr](https://michalkow.github.io/skills/open-pr) |
 | The work is not built yet and should go up as a PR | [implement-pr](https://michalkow.github.io/skills/implement-pr) |
 | A described problem that should go up as a PR | [fix-pr](https://michalkow.github.io/skills/fix-pr) |
 | The code is written but nobody has reviewed it yet | [code-review](https://michalkow.github.io/skills/code-review) first, then `pr` |

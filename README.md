@@ -54,7 +54,7 @@ This is just the same in the AI age. There is a communication gap between you an
 When you already know the change and only want the gaps checked:
 
 - [`/asking`](./skills/productivity/asking/SKILL.md) - no repo
-- [`/asking-with-docs`](./skills/engineering/asking-with-docs/SKILL.md) - same check inside a repo, against the docs, the code, and the ADRs, then stop
+- [`/asking-with-docs`](./skills/engineering/asking-with-docs/SKILL.md) - check the repo and record decisions, then continue only when requested
 
 Grill when the idea is still fuzzy. These are the skills that align you with the agent before the change starts.
 
@@ -151,7 +151,7 @@ Skills I use daily for code work.
 
 - **[ask-michal](./skills/engineering/ask-michal/SKILL.md)** — Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)** — Grilling session that also builds your project's domain model, sharpening terminology and updating `GLOSSARY.md` and ADRs inline.
-- **[asking-with-docs](./skills/engineering/asking-with-docs/SKILL.md)** — Short alignment on a change you can already describe: check it against the docs, code, and ADRs, ask only the gaps, record what settles, and stop.
+- **[asking-with-docs](./skills/engineering/asking-with-docs/SKILL.md)** — Check a change against the repo, record decisions and stop unless you requested a next step.
 - **[triage](./skills/engineering/triage/SKILL.md)** — Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)** — Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
 - **[setup-michalkow-skills](./skills/engineering/setup-michalkow-skills/SKILL.md)** — Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo before using the other engineering skills.
@@ -160,7 +160,7 @@ Skills I use daily for code work.
 - **[to-tickets](./skills/engineering/to-tickets/SKILL.md)** — Break any plan, spec, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges — written as text in a local file, or as native blocking links on a real tracker.
 - **[implement](./skills/engineering/implement/SKILL.md)** — Build the work described by a spec or set of tickets, driving `/tdd` at public test seams and running `/code-review` and `/prove-it` before committing.
 - **[implement-pr](./skills/engineering/implement-pr/SKILL.md)** — Same as `/implement`, then opens a pull request with a body shaped by `/pr`.
-- **[fix-pr](./skills/engineering/fix-pr/SKILL.md)** — Fix the problem the user described, then open a pull request with a body shaped by `/pr`.
+- **[fix-pr](./skills/engineering/fix-pr/SKILL.md)** — Diagnose a bug, optionally using PostHog traces, then verify the fix and open a PR.
 - **[fix-posthog-issue](./skills/engineering/fix-posthog-issue/SKILL.md)** — Fix an error PostHog filed as a GitHub issue: find the environment and root cause, open a ready PR into `main`, or a hotfix into `production` for a severe production error, and merge that hotfix when it passes every gate.
 - **[implement-spec](./skills/engineering/implement-spec/SKILL.md)** — Implement a whole spec on one integration branch. Works the tickets as a task graph sequentially on a single checkout, then runs `/code-review` and `/prove-it`.
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)** — Plan a huge chunk of work, more than one agent session can hold, as a shared map of decision tickets on the issue tracker — resolve them one at a time until the way to the destination is clear.
@@ -168,15 +168,15 @@ Skills I use daily for code work.
 - **[app-deploy](./skills/engineering/app-deploy/SKILL.md)** — Deploy one Fly environment with `pnpm app:release`, repair recoverable failures and verify health. Defaults to Development. Use `/app-deploy production` for the current Production branch alone.
 - **[app-deploy-full](./skills/engineering/app-deploy-full/SKILL.md)** — Run `pnpm app:release:full` from Development through Production, repairing failures and resuming the release. Each promotion waits for health. Versions stay unchanged.
 - **[push-to-production](./skills/engineering/push-to-production/SKILL.md)** — Run `changeset version` from the repo's dev dependency, merge that onto `main`, then merge a release pull request from `main` into `production`, watch the GitHub Actions deploy, and confirm with `fly` that the production app is healthy.
-- **[drizzle-migrate](./skills/engineering/drizzle-migrate/SKILL.md)** — Generate and apply Drizzle migrations (`pnpm drizzle:generate` then `pnpm drizzle:migrate`), patching the SQL on failure unless the patch is hard to roll back.
+- **[drizzle-migrate](./skills/engineering/drizzle-migrate/SKILL.md)** — Generate and apply migrations only under local project rules on a verified database target.
 - **[stktk-upgrade](./skills/engineering/stktk-upgrade/SKILL.md)** — Switch to Node 14.18.2, source `bin/mac.sh`, commit any uncommitted work, `lerna publish` at patch on every package (minor when named), then source `bin/upgrade.sh`.
-- **[m5kdev-update](./skills/engineering/m5kdev-update/SKILL.md)** — Update an enrolled app to `m5kdev@latest` (or a named version), then apply the migration guides for that jump.
+- **[m5kdev-update](./skills/engineering/m5kdev-update/SKILL.md)** — Upgrade an enrolled app, recover interrupted work and verify the original version jump.
 - **[m5kdev-setup-project](./skills/engineering/m5kdev-setup-project/SKILL.md)** — Study the code, then grill the user on why the project exists and write `PROJECT.md`, the north star that agents check their work against.
 - **[create-verification-skill](./skills/engineering/create-verification-skill/SKILL.md)** — Generate a project-local verification skill that launches the app, drives a feature the way a user would, and captures evidence.
 - **[maintain-verification-skill](./skills/engineering/maintain-verification-skill/SKILL.md)** — Keep a project's verification skill and feature map honest as the app changes: source coverage, a live pass, at most one PR of proven corrections.
 - **[council](./skills/engineering/council/SKILL.md)** — Three flagship models from three providers review the work, iterating until they agree — without letting scope creep.
 - **[research-council](./skills/engineering/research-council/SKILL.md)** — Three models independently research a topic via web search; the coordinator synthesises one cited Markdown file into `docs/`.
-- **[changeset-add](./skills/engineering/changeset-add/SKILL.md)** — Write one pending Changeset for release-worthy behaviour in this thread (or a named git range). Default bump is patch; name minor or major to override. Leaves the file uncommitted and does not touch CHANGELOG.md.
+- **[changeset-add](./skills/engineering/changeset-add/SKILL.md)** — Prepare a pending Changeset for this thread or range using project rules. Leave it uncommitted.
 - **[delete-comment](./skills/engineering/delete-comment/SKILL.md)** — Classify every code comment: delete tautologies and stale notes, file an issue for each excuse, move decision records into ADRs, then keep new comments out with a ratchet and estimate the lines that go.
 
 **Model-invoked**
@@ -188,8 +188,11 @@ Skills I use daily for code work.
 - **[tdd](./skills/engineering/tdd/SKILL.md)** — Test-driven development with a red-green-refactor loop. Builds features or fixes bugs one vertical slice at a time.
 - **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)** — Actively build and sharpen a project's domain model — challenge terms against the glossary, stress-test with edge-case scenarios, and update `GLOSSARY.md` and ADRs inline.
 - **[codebase-design](./skills/engineering/codebase-design/SKILL.md)** — Shared discipline and vocabulary for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface.
-- **[code-review](./skills/engineering/code-review/SKILL.md)** — Two-axis review of the diff since a fixed point: **Standards** (does it follow the repo's coding standards, plus a Fowler smell baseline?) and **Spec** (does it faithfully implement the originating issue/spec?), run as parallel sub-agents so neither pollutes the other.
+- **[code-review](./skills/engineering/code-review/SKILL.md)** — Review a PR, branch or complete local task, including new files, against standards and the brief.
 - **[prove-it](./skills/engineering/prove-it/SKILL.md)** — Verify a feature or fix after testing and collect screenshots, recordings or execution results for review.
+- **[investigate-traces](./skills/engineering/investigate-traces/SKILL.md)** — Trace an error, delay or missing step in PostHog with read-only access.
+- **[prepare-changeset](./skills/engineering/prepare-changeset/SKILL.md)** — Reuse or prepare pending entries under the project’s release policy.
+- **[open-pr](./skills/engineering/open-pr/SKILL.md)** — Publish existing work to a new or matching PR and verify the remote diff.
 - **[pr](./skills/engineering/pr/SKILL.md)** — The shape a pull request body should take: a summary as the smallest visual that makes the change clear, evidence from `/prove-it`, and a merge-danger call (one-way or two-way door, plus blast radius).
 - **[resolving-merge-conflicts](./skills/engineering/resolving-merge-conflicts/SKILL.md)** — Work through an in-progress git merge or rebase conflict hunk by hunk, resolving by intent traced to each side's primary source, then finish the operation — never `--abort`.
 - **[wizard](./skills/engineering/wizard/SKILL.md)** — Generate an interactive bash wizard that walks a human through steps only they can perform: provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover.

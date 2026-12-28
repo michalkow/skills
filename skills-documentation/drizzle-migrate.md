@@ -1,56 +1,30 @@
 ## What it does
 
-`drizzle-migrate` generates a Drizzle migration and applies it: `pnpm drizzle:generate`, then `pnpm drizzle:migrate`, from `apps/server` or via `pnpm --filter` at the repo root. It does not treat a successful generate as done. The run is done when migrate applies, or when it can name why that is not true.
-
-When migrate fails on SQL, it patches the **unapplied SQL** — not the schema, not a one-off against the database — and retries migrate. An **irreversible** statement that patch would add is shown and waited on, not applied.
+`drizzle-migrate` checks the repository's migration rules and verifies the database target before generating or applying a migration. Project rules determine which steps the agent can perform.
 
 ## When to reach for it
 
-You invoke this by typing `/drizzle-migrate` — the [agent](https://michalkow.github.io/skills/dictionary/agent) won't reach for it on its own. Typing it is the go-ahead for generate + migrate; it will not ask again for that. The second gate is only for irreversible SQL the fix introduces.
-
-| Your situation | Reach for |
-| --- | --- |
-| Schema changes should land in the database | `/drizzle-migrate` |
-| The next step is a dashboard, a credential, or a cutover only you can perform | [wizard](https://michalkow.github.io/skills/wizard) |
-| Migrate failed because the database is unreachable or the app is broken | [diagnosing-bugs](https://michalkow.github.io/skills/diagnosing-bugs) |
-| The schema is not the schema you want yet | [implement](https://michalkow.github.io/skills/implement) / [tdd](https://michalkow.github.io/skills/tdd) first |
+Type `/drizzle-migrate` when a schema change should reach the intended database. Name the environment. Production and databases shared with Production require explicit authorization.
 
 ## Prerequisites
 
-A workspace package must define both `drizzle:generate` and `drizzle:migrate` — typically `apps/server`. The database those scripts already point at must be reachable. The [skill](https://michalkow.github.io/skills/dictionary/skill) will not invent a `DATABASE_URL`, install Drizzle, or substitute `drizzle-kit push`.
-
-## The SQL is the patch
-
-Generate writes the path from the current database to the schema. When that path fails, the file is wrong, not the schema. The skill edits only the unapplied `.sql` migrate just failed on, keeps the schema's desired state as the destination, and re-runs migrate — never generate again, which would overwrite the patch.
-
-## Irreversible waits
-
-A default on a new `NOT NULL` column, a `USING` cast that round-trips, or a rename the kit emitted as drop+create is a patch it applies. `DROP TABLE` / `DROP COLUMN` / `DROP CASCADE`, a `DELETE` of duplicates, or an `UPDATE` that overwrites existing values is **irreversible**: it shows the current SQL, the proposed SQL, and which statements cannot be undone, then waits. That is the [human-in-the-loop](https://michalkow.github.io/skills/dictionary/human-in-the-loop) gate. Generate's own SQL already had a go-ahead when you typed the command; only what the fix would *add* pauses.
+The project must define a supported generation and migration procedure with a verifiable target.
 
 ## Common questions
 
-**Will it run `drizzle-kit push`?**
+**Why did it ask me to generate a file?**
 
-No. It runs the package's `drizzle:generate` and `drizzle:migrate` scripts. `push` bypasses migration files and is not a substitute when migrate fails.
+Some projects reserve generation for a human. The agent gives you the project command and waits for the result. It also asks about ambiguous renames or decisions the project reserves for you.
 
-**Does a failed migrate mean it edits my schema?**
+**Can it patch failed SQL?**
 
-No. The schema is the desired state. The unapplied `.sql` is the path. A connection error, a missing env var, or a generate failure is reported and stopped — those are not SQL patches.
-
-**What if the fix needs to drop a column or delete rows?**
-
-It asks. Typing `/drizzle-migrate` is the go-ahead for generate + migrate, not for irreversible statements the agent would add to get past an error.
+Only if local policy permits edits and the failed migration is private and wholly unapplied. Applied or shared history stays intact. Irreversible operations need approval. A connection error never justifies editing SQL.
 
 ## It's working if
 
-- You typed `/drizzle-migrate`. It did not fire because you mentioned Drizzle in passing.
-- `drizzle:generate` runs, then `drizzle:migrate`, in that order.
-- A SQL failure becomes an edit to the pending `.sql` file, then migrate only — not a second generate, not a change to the schema, not `psql`.
-- **Applied** names the files that landed, or that none were pending.
-- An irreversible fix shows up as **Waiting on irreversible**, with the proposed SQL, not as a silent patch.
+- The report identifies the verified environment and distinguishes generated, applied and pending files.
+- If a step is blocked, you learn which policy or prerequisite prevented it and how to continue safely.
 
 ## Where it fits
 
-`drizzle-migrate` is a reach-for-it-anytime standalone. It sits after the schema is the schema you want applied, not inside the build chain.
-
-Its neighbours are [implement](https://michalkow.github.io/skills/implement) / [tdd](https://michalkow.github.io/skills/tdd), which produce that schema; [wizard](https://michalkow.github.io/skills/wizard), which is the human cutover when the agent cannot apply the change itself; and [diagnosing-bugs](https://michalkow.github.io/skills/diagnosing-bugs), which is the next move when the database or the app is the problem rather than the SQL. [ask-michal](https://michalkow.github.io/skills/ask-michal) routes you over the whole set.
+[m5kdev-update](https://michalkow.github.io/skills/m5kdev-update) may encounter migration requirements while applying upgrade guides. [ask-michal](https://michalkow.github.io/skills/ask-michal) covers the broader workflow.

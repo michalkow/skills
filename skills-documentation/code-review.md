@@ -1,6 +1,6 @@
 ## What it does
 
-`code-review` reviews the diff between `HEAD` and a fixed point you name — a commit, a branch, a tag, `main`, `HEAD~5` — along two axes. **Standards** asks whether the code follows how this repo writes code. **Spec** asks whether the code does what the originating issue or [spec](https://michalkow.github.io/skills/dictionary/spec) asked for. Each axis runs in its own [sub-agent](https://michalkow.github.io/skills/dictionary/subagent) so neither sees the other's reasoning.
+`code-review` reviews a PR, a committed range or the complete local task along two axes. **Standards** asks whether the code follows how this repo writes code. **Spec** asks whether the code does what the originating issue or [spec](https://michalkow.github.io/skills/dictionary/spec) asked for. When delegation is available, each axis runs in its own [sub-agent](https://michalkow.github.io/skills/dictionary/subagent) so neither sees the other's reasoning.
 
 The two axes are never merged and never re-ranked. The report ends with a worst issue *per axis* and refuses to name a single winner across them, because a change can pass one axis and fail the other: code that follows every convention while implementing the wrong thing passes Standards and fails Spec; code that does exactly what the [ticket](https://michalkow.github.io/skills/dictionary/ticket) asked while breaking the repo's conventions does the reverse. A blended verdict lets the passing axis hide the failing one.
 
@@ -19,20 +19,11 @@ Type `/code-review`, or the agent reaches for it automatically when you ask to r
 | The whole codebase has drifted, not one diff | [improve-codebase-architecture](https://michalkow.github.io/skills/improve-codebase-architecture) |
 | Something is broken and you do not know why | [diagnosing-bugs](https://michalkow.github.io/skills/diagnosing-bugs) |
 
-You must supply the fixed point. If you do not, the skill asks for one rather than guessing; it then checks the ref resolves and the diff is non-empty before spawning anything, so a typo'd branch name fails in front of you instead of inside two sub-agents.
+Name a base if you want a particular comparison. Otherwise the agent uses the PR base, the start of the task or the scope you described. It asks only when the choice affects the review.
 
 ## Prerequisites
 
-The Standards axis needs nothing. It reads whatever the repo documents (`CODING_STANDARDS.md`, `CONTRIBUTING.md`, and the like) and falls back on a built-in baseline when the repo documents nothing.
-
-The Spec axis needs a spec to exist and be findable. It looks in this order:
-
-1. Issue references in the commit messages (`#123`, `Closes #45`, a GitLab `!67`), fetched through `docs/agents/issue-tracker.md`.
-2. A path you pass in as an argument.
-3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch or feature name.
-4. Asking you.
-
-Step 1 depends on `docs/agents/issue-tracker.md`, which [setup-michalkow-skills](https://michalkow.github.io/skills/setup-michalkow-skills) writes. Without it the axis still works if you hand it a path. With no spec at all, the Spec sub-agent is skipped and the report says "no spec available" rather than inventing requirements.
+Local work needs no tracker setup. The original brief, a supplied spec or tickets give the Spec reviewer a target. If those are missing, the agent looks for a linked issue or matching repo spec. With no source it reports the gap and reviews Standards alone.
 
 ## The two axes
 
@@ -55,7 +46,7 @@ This is the most reported problem with the skill, and it is not fixed. Claude Co
 
 **Its sub-agents keep invoking `/code-review` again and spawn more agents.**
 
-Known open bug, reproduced by several people and in more than one harness. The Standards and Spec prompts do not forbid delegation, so a sub-agent can rediscover the skill and fan out again — one report reached 50-plus agents. The fix people have applied on forks is one line appended to both sub-agent briefs: "Do not invoke `/code-review` or spawn additional agents — perform this review directly." Some prefer to handle it at the harness level so every skill inherits the guard. Neither is in the shipped skill yet. If you run this unattended, watch the agent count.
+Both reviewers are instructed to perform their own pass directly. Neither should start another review or delegate again.
 
 **Should I run it in the same [session](https://michalkow.github.io/skills/dictionary/session) that wrote the code?**
 
@@ -75,7 +66,7 @@ Because fixes create new surface, and because the judgement-call half of the Sta
 
 **Does it review my uncommitted work?**
 
-No. It diffs `<fixed-point>...HEAD`, three-dot, which is measured from the merge-base and excludes staged and working-tree changes. If `implement` has not made an interim commit, the work about to be committed is invisible to the review. Commit first, then review, then amend or add a fixup.
+Yes, for a local review. Task commits, staged changes, unstaged edits and new files are all in scope. Unrelated existing work stays out. A review of a published PR alone uses its remote revisions.
 
 ## It's working if
 

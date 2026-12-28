@@ -9,6 +9,8 @@ metadata:
     url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
 ---
 
+Write the body only. Return it and any pending attachments to the caller. Do not commit, push, create or edit a remote PR here. For an explicit publication request, the `open-pr` workflow owns those actions.
+
 Use this template for writing the PR body:
 
 ```markdown
