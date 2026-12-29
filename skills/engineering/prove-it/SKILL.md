@@ -15,11 +15,21 @@ Read the request and final diff. Run the changed behavior directly. For each dis
 - **Changed behavior.** Compare the old and new results for the same input. If the baseline is missing, use the base revision in isolation when the workflow allows it. Preserve the current checkout and user changes. Label any missing baseline and limit the claim to what you observed.
 - **New feature.** Demonstrate the complete journey from entry to the expected outcome. Use expected and observed results where no previous behavior exists.
 
+## Verify the whole screen for UI changes
+
+At each affected viewport size, capture and inspect full-page screenshots of the running UI, including content below the fold. Use the same data, theme, viewport and state for before/after comparisons. Inspect each applicable state below.
+
+- **Populated.** Use realistic record counts, long labels and varied values. Check that the primary action and important comparisons remain easy to find.
+- **Expanded.** Open affected sections with representative content, including sections users can open together. Check what moves below them and whether actions remain reachable.
+- **Failure.** Trigger a relevant failure safely, such as a validation error or a failed request on a test fixture. Verify that users can find the error, understand the next step and recover.
+
+Scroll through independently scrolling panels and virtualized lists. Capture additional views where a full-page image misses content. Check for clipping, overlap, unintended horizontal scrolling and controls hidden by sticky elements. Report any required state you could not inspect as unverified.
+
 ## Capture the smallest convincing evidence
 
 | What changed | What to keep |
 | --- | --- |
-| Appearance or responsive layout | Matched screenshots at the affected viewport sizes with the same data, theme and state. |
+| Appearance or responsive layout | Full-page screenshots for the relevant states above. Add a close-up if the detail is hard to see. |
 | Interaction, sequence, motion or timing | A short screen recording showing the starting state, action and decisive outcome. For a fix, show the broken and corrected runs. If recording is unavailable, use ordered stills and identify any timing claim they cannot prove. |
 | CLI | Exact invocation and relevant input, stdout, stderr, exit status and any output file contents that matter. |
 | API | Sanitized method, route and request, response status and relevant body fields. Exercise the error case when it changed. |

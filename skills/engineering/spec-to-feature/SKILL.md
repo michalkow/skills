@@ -28,7 +28,9 @@ The git worktree is already set up before this skill runs. Stay in that worktree
 
 4. (optional) Use an **exploration subagent** to conduct any exploration required by the tickets - relevant codebase files or external documentation. Ensure the exploration subagent can save files - it should save its markdown notes in a directory outside the repo, accessible later in the run. This lets later work focus on implementation rather than exploration.
 
-5. Stay in the current worktree. Before editing, record the starting SHA, branch and initial status including untracked files. For dirty files you will edit, save a private baseline outside the checkout to distinguish pre-existing changes. Before changing existing behavior, save the steps and sanitized inputs. Keep baseline evidence outside the checkout. Use a screenshot for layout, a short recording for interactions or actual output for nonvisual work.
+5. Stay in the current worktree. Before editing, record the starting SHA, branch and initial status including untracked files. For dirty files you will edit, save a private baseline outside the checkout to distinguish pre-existing changes. Before changing existing behavior, save the steps and sanitized inputs. Keep baseline evidence outside the checkout. For UI changes, capture full-page screenshots at affected viewport sizes with realistic data and note how to reproduce each state. Add a short recording for interactions. Save actual output for nonvisual work.
+
+   Consider the combined effect of all tickets on each existing screen. If the feature materially changes its workflow, actions, information density, or layout, call the Skill tool with `frontend-design` before implementing that screen. Make a fresh assessment of the whole screen against the baseline. Record the primary task, what stays visible, and what to regroup or disclose on demand. Use that decision across tickets and revisit it if later work changes the assumptions.
 
 6. Land every ticket in this worktree. This step is done when every ticket has landed.
 

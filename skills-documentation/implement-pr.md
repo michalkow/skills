@@ -1,8 +1,8 @@
 ## What it does
 
-`implement-pr` is [implement](https://michalkow.github.io/skills/implement) plus one extra step: it **opens** a pull request. You point it at a [ticket](https://michalkow.github.io/skills/dictionary/ticket), a [spec](https://michalkow.github.io/skills/dictionary/spec), or the plan you just agreed, and it builds the same way `implement` does — [tdd](https://michalkow.github.io/skills/tdd) at the seams, typecheck as it goes, [code-review](https://michalkow.github.io/skills/code-review) at the end, commit — then it opens a PR whose body is shaped by [pr](https://michalkow.github.io/skills/pr).
+`implement-pr` builds from a [ticket](https://michalkow.github.io/skills/dictionary/ticket), a [spec](https://michalkow.github.io/skills/dictionary/spec), or an agreed plan and opens a pull request. It uses [tdd](https://michalkow.github.io/skills/tdd), checks types as it goes and runs [code-review](https://michalkow.github.io/skills/code-review) on the complete change.
 
-It never reopens the plan, and it does not stop at the commit. Whatever was settled upstream is the input; the run is done when the PR contains every task-related change and its remote head matches local `HEAD`.
+When the feature materially changes an existing screen, [frontend-design](https://michalkow.github.io/skills/frontend-design) reassesses the whole screen before implementation. The scope stays fixed. The assessment identifies the primary task and which controls or details should stay visible.
 
 ## When to reach for it
 
@@ -23,9 +23,7 @@ You invoke this by typing `/implement-pr` — the [agent](https://michalkow.gith
 
 If the tickets came from [to-tickets](https://michalkow.github.io/skills/to-tickets), the tracker they live on was configured by [setup-michalkow-skills](https://michalkow.github.io/skills/setup-michalkow-skills).
 
-## The extra step
-
-The build is `implement`. The extra step is that the run **opens** a pull request instead of leaving the commit sitting on the branch.
+## From review to pull request
 
 After testing and review fixes, [prove-it](https://michalkow.github.io/skills/prove-it) checks the final change. It demonstrates a new feature against its expected outcome or compares existing behavior before and after the change. [pr](https://michalkow.github.io/skills/pr) puts that evidence between the summary and the merge risk assessment.
 
@@ -37,7 +35,7 @@ The run creates or updates a draft PR, verifies its remote head against local `H
 
 **How is this different from `/implement`?**
 
-The build is the same. `implement` ends at a commit on the current branch. `implement-pr` continues and opens a pull request. That is the gap people kept asking `implement` to fill — a PR mode, a flag, an invocation argument — and this skill is the sibling instead of a switch on `implement`.
+`implement` ends at a commit on the current branch. `implement-pr` also reassesses substantial screen changes and publishes the work for review.
 
 **Does this open the PR, or does `/pr`?**
 
@@ -64,6 +62,6 @@ The run creates a branch first, then opens the PR from that branch. Prefer start
 grill-with-docs → to-spec → to-tickets → implement-pr → retro
 ```
 
-Its neighbours are [implement](https://michalkow.github.io/skills/implement), the same build that stops at the commit; [fix-pr](https://michalkow.github.io/skills/fix-pr), the same close-out for a described problem rather than a ticket; and [pr](https://michalkow.github.io/skills/pr), the body format it uses when it opens. [implement-spec](https://michalkow.github.io/skills/implement-spec) is the whole-graph alternative; it may also open a PR, but only when the tracker closes work that way.
+[spec-to-feature](https://michalkow.github.io/skills/spec-to-feature) also creates the spec and tickets when you start from a conversation.
 
 [ask-michal](https://michalkow.github.io/skills/ask-michal) is the router over the whole set when you are not sure which flow you are in.

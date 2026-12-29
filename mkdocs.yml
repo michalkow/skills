@@ -19,6 +19,7 @@ nav:
           - to-tickets: to-tickets.md
           - implement: implement.md
           - implement-pr: implement-pr.md
+          - spec-to-feature: spec-to-feature.md
           - fix-pr: fix-pr.md
           - fix-posthog-issue: fix-posthog-issue.md
           - implement-spec: implement-spec.md
@@ -40,6 +41,7 @@ nav:
       - Model-invoked:
           - m5kdev-setup-documentation: m5kdev-setup-documentation.md
           - prototype: prototype.md
+          - frontend-design: frontend-design.md
           - diagnosing-bugs: diagnosing-bugs.md
           - analyze-video: analyze-video.md
           - research-feature: research-feature.md

@@ -159,7 +159,8 @@ Skills I use daily for code work.
 - **[docs-first](./skills/engineering/docs-first/SKILL.md)** — Write the finished customer-facing guides and API reference for a future feature, as if the spec already shipped, without changing application code.
 - **[to-tickets](./skills/engineering/to-tickets/SKILL.md)** — Break any plan, spec, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges — written as text in a local file, or as native blocking links on a real tracker.
 - **[implement](./skills/engineering/implement/SKILL.md)** — Build the work described by a spec or set of tickets, driving `/tdd` at public test seams and running `/code-review` and `/prove-it` before committing.
-- **[implement-pr](./skills/engineering/implement-pr/SKILL.md)** — Same as `/implement`, then opens a pull request with a body shaped by `/pr`.
+- **[implement-pr](./skills/engineering/implement-pr/SKILL.md)** — Build from a brief or tickets, reassess affected screens, verify the result and open a pull request.
+- **[spec-to-feature](./skills/engineering/spec-to-feature/SKILL.md)** — Turn a conversation into a spec and linked tickets, implement them in the current worktree and open a pull request.
 - **[fix-pr](./skills/engineering/fix-pr/SKILL.md)** — Diagnose a bug, optionally using PostHog traces, then verify the fix and open a PR.
 - **[fix-posthog-issue](./skills/engineering/fix-posthog-issue/SKILL.md)** — Fix an error PostHog filed as a GitHub issue: find the environment and root cause, open a ready PR into `main`, or a hotfix into `production` for a severe production error, and merge that hotfix when it passes every gate.
 - **[implement-spec](./skills/engineering/implement-spec/SKILL.md)** — Implement a whole spec on one integration branch. Works the tickets as a task graph sequentially on a single checkout, then runs `/code-review` and `/prove-it`.
@@ -183,6 +184,7 @@ Skills I use daily for code work.
 
 - **[m5kdev-setup-documentation](./skills/engineering/m5kdev-setup-documentation/SKILL.md)** — Bootstrap user-facing product guides from the repo, align with the user, and recommend bottom FAQs with real error codes and self-service recovery.
 - **[prototype](./skills/engineering/prototype/SKILL.md)** — Build a throwaway prototype to answer a design question — a single shareable HTML file for state/logic questions, or several radically different UI variations toggleable from one route.
+- **[frontend-design](./skills/engineering/frontend-design/SKILL.md)** — Design distinctive pages and organize dense application screens around the user’s primary task.
 - **[diagnosing-bugs](./skills/engineering/diagnosing-bugs/SKILL.md)** — Disciplined diagnosis loop for hard bugs and performance regressions: build a feedback loop that goes red on this bug → minimise → hypothesise → instrument → fix → regression-test.
 - **[analyze-video](./skills/engineering/analyze-video/SKILL.md)** — Match recorded app feedback to timestamped frames and propose how to make and verify each change.
 - **[research-feature](./skills/engineering/research-feature/SKILL.md)** — Compare open-source implementations and competitor workflows before deciding how to build a feature.
