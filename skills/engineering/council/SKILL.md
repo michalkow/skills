@@ -21,14 +21,36 @@ In T3 Code, use `orchestrator_capabilities` to resolve the models, then
 the harness's subagent tools. If you cannot reach three providers, or a named
 member is unavailable, report it instead of substituting.
 
-Give each delegate the request and relevant context. For review or feedback,
-keep their work read-only. Collect their responses and summarize the useful
-findings, disagreements, and recommended next steps.
+Give each delegate the same request and relevant context. Keep reviews and
+feedback independent and read-only. Do not share one delegate's conclusions
+with the others while they work.
 
-For a code review, ask each delegate for a score out of 10.
-Count each full review pass as one round.
-A fresh review after fixes starts a new round.
+## Code review rounds
 
+1. **Pin the revision.** If the review includes uncommitted changes, capture
+   the work in scope in a temporary local commit without moving the user's
+   branch or changing their index. Give all three reviewers the same full
+   commit SHA and, for a diff, the same base SHA. Ask each to review those
+   exact commits, report the reviewed SHA, and score the work out of 10.
+   Redo any review that used a different revision.
+2. **Consolidate findings.** Wait for all three reviews before editing. Count
+   the complete pass as one round. Merge duplicates into one list, keeping
+   distinct issues even if only one reviewer raised them. Record disagreements
+   and accept only justified fixes within the original scope. Stop when all
+   three reviewers are satisfied.
+3. **Fix and test.** Run targeted tests as you fix each accepted finding.
+   Reserve full verification for the coordinator once all fixes are in place.
+4. **Verify once per corrected revision.** Pin the combined fixes to a new
+   commit and run the project's full checks once on that SHA. If a check
+   fails, fix the failure, run targeted tests, and verify the new revision.
+   Reuse passing results while the revision is unchanged.
+5. **Start a fresh round.** Give the verified SHA to fresh delegates from
+   all three providers. Have each independently review the entire change,
+   including areas beyond the previous findings.
+
+## Reporting
+
+Summarize the consolidated findings, disagreements, and recommended next steps.
 If the work ends in a pull request, put the results in the PR description.
 Put this section before the model and harness line at the end:
 
@@ -47,10 +69,3 @@ Rounds: 2
 If a delegate gives no score, write `no score`. Do not invent one.
 If the PR is open, edit the description. Do not post a comment for this.
 If there is no PR, put the same results in the final reply only.
-
-If you agree with their recommendations, make the changes and request a fresh
-review after. Continue this process until all delegates are satisfied with the
-outcome.
-
-Do not let repeated reviews result in scope creep. It is your job to fight to
-keep scope limited.
