@@ -14,7 +14,8 @@ Each is model-invoked: its description names the moment it applies, so the agent
 - **[principle-minimize-reader-load](./principle-minimize-reader-load/SKILL.md)** — Layers to trace and state to hold; the 30-second test.
 - **[principle-prove-it-works](./principle-prove-it-works/SKILL.md)** — Check the real artifact, not a proxy; suspect the observation method first.
 - **[principle-type-system-discipline](./principle-type-system-discipline/SKILL.md)** — Brand semantic primitives, derive types from the schema that owns the shape.
-- **[principle-make-operations-idempotent](./principle-make-operations-idempotent/SKILL.md)** — Converge on rerun; leftovers the next run can judge stale.
+- **[principle-make-operations-idempotent](./principle-make-operations-idempotent/SKILL.md)** — Resume interrupted work without repeating paid calls or external effects.
+- **[principle-llm-integration](./principle-llm-integration/SKILL.md)** — Trace model dispatch, validate claims against evidence, test uncertain answers and recover failed stages.
 - **[principle-sequence-verifiable-units](./principle-sequence-verifiable-units/SKILL.md)** — Commit order as the argument: failing test, then fix.
 - **[principle-exhaust-the-design-space](./principle-exhaust-the-design-space/SKILL.md)** — No precedent in the codebase: build two or three versions and compare.
 - **[principle-redesign-from-first-principles](./principle-redesign-from-first-principles/SKILL.md)** — A requirement that breaks a design assumption gets a redesign, not a bolt-on.

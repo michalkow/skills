@@ -1,0 +1,3 @@
+interface:
+  display_name: "LLM Integration"
+  short_description: "Verify model dispatch, evidence and recovery"

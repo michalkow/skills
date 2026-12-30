@@ -15,6 +15,15 @@ This skill has you show commands, outputs and captured artifacts. **Redact every
 
 If the redacted output is not enough to diagnose the bug, say so and ask the user.
 
+## When a workflow fails again after a fix
+
+**On the first recurrence, trace the whole pipeline before another patch**, even if the new error appears at a different stage. Keep the original end-to-end case alongside the minimised repro.
+
+- In Phases 1–2, identify the previous fix and what its test actually proved. Confirm which revision, configuration and saved state ran. Compare a failing run with a known good one when available. Follow a single input or job ID from entry through selection, transformation, dispatch, validation, persistence, retry or resume and the result the user sees.
+- At each handoff record the expected value or state, the observed one and the redacted evidence. Mark gaps explicitly. For model calls, call the Skill tool with `principle-llm-integration`. Check actual attempts, including fallback and repair. For paid or irreversible steps, replay captured responses or use a recording fake in the loop. Never stress a live paid service.
+- In Phases 3–4, test where the first divergence occurs and how later stages hide, amplify or repeat it. Check sibling paths sharing that assumption. Explain why the previous fix missed the failure before changing code.
+- In Phase 5, exercise both the earlier case and the recurrence through the affected handoffs. Verify the persisted and visible outcomes, including recovery from partial state where relevant. Report any unverified stage.
+
 ## Phase 1 — Build a feedback loop
 
 **This is the skill.** Everything else is mechanical. If you have a **tight** pass/fail signal for the bug — one that goes red on _this_ bug — you will find the cause; bisection, hypothesis-testing, and instrumentation all just consume it. If you don't have one, no amount of staring at code will save you.
@@ -48,7 +57,7 @@ A 30-second flaky loop is barely better than no loop; a 2-second deterministic o
 
 ### Non-deterministic bugs
 
-The goal is not a clean repro but a **higher reproduction rate**. Loop the trigger 100×, parallelise, add stress, narrow timing windows, inject sleeps. A 50%-flake bug is debuggable; 1% is not — keep raising the rate until it's debuggable.
+Aim for a **higher reproduction rate**. In an isolated loop, repeat the trigger, vary concurrency, narrow timing windows or inject delays. Replace paid or irreversible effects before running a stress loop.
 
 ### When you genuinely cannot build a loop
 
@@ -133,6 +142,7 @@ Required before declaring done:
 
 - [ ] Original repro no longer reproduces (re-run the Phase 1 loop)
 - [ ] Regression test passes (or absence of seam is documented)
+- [ ] For a recurrence, the pipeline trace explains the previous miss and both scenarios have been checked
 - [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
 - [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)
 - [ ] The hypothesis that turned out correct is stated in the commit / PR message — so the next debugger learns

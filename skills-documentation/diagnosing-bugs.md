@@ -41,6 +41,10 @@ Phase 1 gets disproportionate effort because it is the only phase that is hard. 
 
 When it genuinely cannot build one, it is instructed to stop and say so, list what it tried, and ask you for [environment](https://michalkow.github.io/skills/dictionary/environment) access, a captured artifact, or permission to add temporary instrumentation. It should not proceed to hypothesise anyway.
 
+## When a fix didn’t hold
+
+The first time a workflow fails again, the agent traces one case through the whole pipeline. You should see where the observed state first diverged, why the previous test missed it and how both cases behaved after the fix. For example, a worker can save a valid result and still repeat a paid call if it crashes before acknowledging the job. The agent can test that interruption with a recording fake.
+
 ## The gates between phases
 
 The phases are gates, not a checklist. Each one refuses to open until something specific is true.

@@ -11,7 +11,7 @@ Coding conventions for m5kdev apps, converted from the Cursor rules in the `sam`
 - **[rule-module-dto](./rule-module-dto/SKILL.md)** — `*.dto.ts`: Zod schemas derived from the table via `createZodSchemas`.
 - **[rule-module-grants](./rule-module-grants/SKILL.md)** — `*.grants.ts`: `ResourceGrant[]`, access modes, wiring to `.access()`.
 - **[rule-module-module](./rule-module-module/SKILL.md)** — `*.module.ts`: `BaseModule` composition, lifecycle hooks, registration.
-- **[rule-module-prompt](./rule-module-prompt/SKILL.md)** — `*.prompt.ts`: one factory per AI use case returning `AIService` options.
+- **[rule-module-prompt](./rule-module-prompt/SKILL.md)** — Choose an `AIService` operation, define its prompt factory and supply trusted attribution at execution.
 - **[rule-module-repository](./rule-module-repository/SKILL.md)** — `*.repository.ts`: base built-ins first, `this.query()` builder, `throwableQuery`.
 - **[rule-module-schema](./rule-module-schema/SKILL.md)** — Shared `*.schema.ts`: when a Zod schema belongs in shared, and when it must not.
 - **[rule-module-service](./rule-module-service/SKILL.md)** — `*.service.ts`: `BasePermissionService` procedure chains, repository built-ins, access control.

@@ -56,9 +56,22 @@ The baseline also carries these **principle checks**, bound by the same two rule
 - **One-Caller Layer** — a wrapper, adapter, or layer with one caller or one implementation, or module state where a local would do; the sharper form of Middle Man. → inline it, shrink the scope (`principle-minimize-reader-load`).
 - **Unsafe Rerun** — a new script, job, migration, or setup step that breaks when run twice or after a crash halfway. → derive each step from the current state (`principle-make-operations-idempotent`).
 
+#### Evidence for LLM changes
+
+When a change affects an LLM workflow, call the Skill tool with `principle-llm-integration`. Trace the changed path through its consumers. Require evidence for each applicable question, even when there is no spec.
+
+- **Dispatch** — Which provider and model actually receive each stage, including fallback and repair? Check the resolved settings, attribution and attempt counts. A configured model name alone cannot establish dispatch.
+- **Validation** — What happens to malformed, truncated or plausible but unsupported output? Check provider shape, local invariants and source evidence before downstream use.
+- **Failure handling** — Follow refusal, timeout, cancellation and exhausted retries to the caller. Check bounds on time and spend, partial writes and whether failure can appear as an empty success.
+- **Recovery** — After interruption or duplicate delivery, what gets reused, repeated or reconciled? Check for duplicate charges and effects, including a lost response after remote acceptance (`principle-make-operations-idempotent`).
+
+Cite the relevant code and supporting test, evaluation or redacted trace for each applicable point. Name what a mock covers and what still lacks runtime evidence. Report gaps separately from demonstrated defects. Keep the review read-only and use existing evidence for live behavior.
+
 ### 4. Run independent reviews in parallel
 
 Use one read-only sub-agent per available axis. Tell both to review directly without invoking this workflow again or spawning further agents. If delegation is unavailable, perform separate passes on the same snapshot and disclose that limitation.
+
+For LLM changes, include the evidence questions above in both briefs. Standards covers all applicable checks. Spec checks the requested outcomes against that evidence. Require each reviewer to return citations or explicit gaps within their axis.
 
 **Standards sub-agent prompt** — include:
 
@@ -76,7 +89,7 @@ If the spec is missing, skip the Spec sub-agent and note this in the final repor
 
 ### 5. Aggregate
 
-Separate actionable defects and hard violations from optional suggestions within each axis. Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings — the two axes are deliberately separate (see _Why two axes_).
+Keep LLM evidence and verification gaps visible even when there are no findings. Separate actionable defects and hard violations from optional suggestions within each axis. Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings — the two axes are deliberately separate (see _Why two axes_).
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes — that's the reranking the separation exists to prevent.
 
